@@ -1,0 +1,30 @@
+{
+  "creator": "Lygion",
+  "license": "CC-BY-4.0",
+  "artifacts": {
+    "Lyo-D42-model-assets-1.0.0.zip": {
+      "sha256": "4c57100e7f7cc656cbd38e43a59b0a622a1a3ca0c3181e1381c0df49d4a26f74",
+      "bytes": 69062
+    },
+    "lowpoly_lyo-d42.stl": {
+      "sha256": "58512210a0dc16d5349b9fed19ec85b59761e190485bee7dd3e652c29045d461",
+      "bytes": 19684
+    },
+    "lyo_d42_visual_m.stl": {
+      "sha256": "f218067fff158e740a3377f4a5b207a4b9a0fe15664d72a473d61ef9f8d482e0",
+      "bytes": 19684
+    },
+    "lyo_d42_visual.dae": {
+      "sha256": "a3e743b382c8745b404340cfd120019c2c123a024edef8fd220cb4f64931da28",
+      "bytes": 22278
+    },
+    "lyo-d42-model-preview.png": {
+      "sha256": "64570d271aa7432fc3cf5bb7016a195ec38dd03d3c7fb05ad98bf44efa96b535",
+      "bytes": 45082
+    },
+    "lyo-d42-model-license.txt": {
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "bytes": 17023
+    }
+  }
+}

@@ -1,105 +1,199 @@
-# Lyo-D42 JSON / CAN API ·0.4.0
+# JSON Interface
 
-## Shared rules
+Find a function, copy its complete command, and adjust the values for your device. This guide targets **Lyo-D42 1.0.0**.
 
-Left wheel is ID1; right is ID2. Both public wheel speeds are positive forward. v is m/s; w is rad/s, positive counterclockwise. Wheel speeds are `v ± w ×0.159/2`. The hard cap is **0.32m/s**, enforced after conversion; register quantization is capped at489 (about0.31963m/s). Continuous overspeed targets are proportionally scaled to configured max_speed. T809 rejects max_speed above0.32; position speed must be within the configured limit.
+## Find a command by function
 
-`accel_mps2` is0.01–5m/s². Continuous motion uses a shared two-wheel software ramp. Position commands convert acceleration to native driver units. Actual ground acceleration depends on mechanics and missed steps. Legacy `acc` is a register value1–254 (default15) and cannot be combined with accel_mps2. New applications should provide physical acceleration explicitly.
+| Goal | Reference |
+| --- | --- |
+| Drive, stop, move a distance, turn, hold or control the spotlight | [Chassis commands T800–811](json-reference.md#chassis) |
+| ESP-NOW chat, JSON sending, MAC addition/deletion and permissions | [ESP-NOW commands](json-reference.md#espnow) · [Workflow](esp-now.md) |
+| Read the onboard IMU | [T740](json-reference.md#imu) |
+| Configure Wi-Fi or USB/UART message outputs | [Network and outputs](json-reference.md#network) |
+| Scan the bus, use Node, stepper or encoder devices | [Bus device commands](json-reference.md#bus) |
+| Use external servos, OLED or lights | [Servos](json-reference.md#servos) · [External modules](json-reference.md#modules) |
+| Create, read, save or run scripts | [Mission commands](json-reference.md#missions) |
+| Restart, erase the filesystem or send raw CAN frames | [System commands](json-reference.md#system) |
 
-JSON is one UTF-8 object per line, at most255bytes excluding newline. T is an integer; optional rid is uint32. By default only the latest queued command survives; `reliable:true` selects an8-entry FIFO. A full queue rejects new reliable commands. HTTP202 means queued,429 means not accepted. Match execution results using rid; HTTP exposes only the latest result at `/api/result`. Use one active controller. There is no automatic replay protection or motion retry.
+The [complete functional reference](json-reference.md) covers all reviewed commands, each with a full JSON example and its own notes. See [CAN communication](can.md) for wiring, frame layouts and byte tables.
 
-## Chassis JSON commands
+## Send a state query first
 
-|T|Fields|Operation|
-|---|---|---|
-|800|none|Hard stop/disable, clear queues and mission, cancel hold. No JSON execution ACK; CAN confirms receipt only|
-|801|enable bool|Enable/initialize or disable; motion auto-enables|
-|802|left,right output-wheel rpm; accel_mps2|Wheel RPM targets|
-|803|left,right m/s; accel_mps2|Wheel linear targets|
-|804|v,w,accel_mps2|Body velocity|
-|805|distance −100..100m; speed0.005..max_speed; accel_mps2|Relative distance, start at rest|
-|806|degrees −36000..36000; speed; accel_mps2|Relative rotation, start at rest|
-|807|brightness0..1|Light; nonzero maps from min_duty to100%|
-|808|none|Cached status, does not renew watchdog|
-|809|partial configuration below|Save while disabled|
-|810|none|Renew enabled chassis watchdog; never auto-enable|
-|811|hold bool|Auto hill-hold policy; does not interrupt driving|
-
-T802–804 accept soft_stop bool, default true with physical acceleration. A zero target ramps down when true and stops directly when false. Nonzero changes always use the physical ramp. Web Soft stop defaults off.
+Paste this object into the WEB UI **JSON console** and press Send. USB CDC, HTTP and WebSocket accept the same command.
 
 ```json
-{"T":804,"v":0.1,"w":0,"accel_mps2":0.2,"rid":100}
-{"T":804,"v":0,"w":0,"accel_mps2":0.1,"soft_stop":true,"rid":101}
-{"T":811,"hold":true,"rid":102,"reliable":true}
-{"T":809,"timeout_ms":3000,"rid":103,"reliable":true}
+{"T":808,"rid":1,"reliable":true}
 ```
 
-## Hold, release and watchdog
+It reads state without moving the chassis or renewing motion heartbeat. Match `rid:1` and check `ok:true`. Inspect `enabled`, `state` and `wheels` for enable state, operating state and wheel feedback.
 
-Auto hold allows driving, then holds position at current register60 after a zero target or completed position task. With hold off, stopping disables torque. Firmware writes register40=0 last, reads it back and retries failures every100ms. release_pending blocks new motion. A register ACK is not proof of mechanical stopping.
+| Transport | How to send |
+| --- | --- |
+| WEB UI | The JSON console displays the result |
+| USB CDC | Send one UTF-8 JSON line followed by newline; see [USB CDC and UART](usb-cdc.md) |
+| HTTP | POST to `http://192.168.4.1/api/cmd` with `Content-Type: application/json`; read `GET /api/result` and match the same rid |
+| WebSocket | Connect to `ws://192.168.4.1/ws`, send one object per frame, and match incoming results by rid |
+| ESP-NOW | Use T413 after [peer and permission setup](esp-now.md); remote execution results are not automatically returned |
 
-Default timeout is3000ms, configurable100–60000ms. Valid enable/motion/hold/T810 renew it; queries, light, config and invalid commands do not. Position tasks, deceleration and holding need heartbeat too. A100ms host period is suitable for the default; shorter configured timeouts require a shorter period and jitter margin. T800, fault and expiry disable immediately. Bus failure may prevent a disable reaching the motor driver.
+HTTP example; replace the address if your network differs:
 
-T720–726 raw stepper debugging transfers control out of the chassis state machine. Explicitly disable raw outputs; those operations do not inherit the chassis watchdog guarantee.
+```powershell
+Invoke-RestMethod -Method Post -Uri http://192.168.4.1/api/cmd -ContentType application/json -Body '{"T":808,"rid":1,"reliable":true}'
+Invoke-RestMethod -Uri http://192.168.4.1/api/result
+```
 
-## T809 persistent settings
+HTTP `202` confirms admission only. Match `rid`, then check `ok` and, on failure, `error`. `/api/result` retains only the latest result carrying a rid. Wait for one request at a time and avoid competing clients overwriting results. Use a different integer rid (0–4294967295) for each request.
 
-|Field|Range|Default|
-|---|---|---|
-|can_id|1..127|1|
-|max_speed|0.01..0.32m/s|0.32|
-|min_duty|0.01..1|0.4|
-|timeout_ms|integer100..60000ms|3000|
-|current|register1..1000, not amperes|200|
+Each command must fit **255 UTF-8 bytes**, excluding a serial newline. Multibyte text uses more than one byte per character. Send one line per serial command or one complete object per HTTP request/WS frame.
 
-Only supplied fields change. Stop and disable hold first. Values persist in NVS but motion never resumes at startup. Old speed settings above0.32 fall back to0.32.
+## Choose the high-frequency or reliable slot
 
-## T808 / GET /api/chassis
+Old velocity targets quickly become obsolete during driving; individual settings and peer changes need their own processing. Choose the slot to suit the operation:
 
-Top-level fields: ok,ready,enabled,state,release_pending,hill_hold,holding,debug,motor_error,motor_id,left_mps,right_mps,remaining_m,led,max_speed,min_duty,can_id,timeout_ms,current,sta_rssi,ap_clients,wheels,tilt.
+| Operation | How to send | Pending behavior |
+| --- | --- | --- |
+| Stream driving targets, wheel speed or heartbeat | **High-frequency slot**: omit reliable or use `reliable:false` | Keeps only the latest pending command; newer targets replace older pending targets |
+| Distance/turn tasks, settings, peer addition/deletion, individual messages or queries requiring a matched result | **Reliable slot**: add `reliable:true` | Holds up to8 pending commands in FIFO order; rejects the newest when full, with HTTP429 |
 
-hill_hold is the policy; holding is actual holding. left_mps/right_mps are targets. ready reports the last initialization result. State names include disabled,idle,velocity,decelerating,position,completed,hill_hold,stopped,watchdog and error states.
+For driving, send updated targets about every100ms and send zero velocity when releasing control:
 
-Each wheel has id,valid and, when valid, mps,voltage,temperature_c,status,current_valid; current_raw appears only when available. Normal feedback is sampled about100ms moving/500ms disabled, stale after1000ms. Required feedback failure or driver fault disables motion. Optional current registers69–70 are read about500ms; unsupported/current-read failures set current_valid=false without faulting motion. The ampere conversion is unverified: raw current is not calibrated A.
+```json
+{"T":804,"v":0.05,"w":0,"accel_mps2":0.2,"soft_stop":true}
+```
 
-Tilt has valid/roll/pitch in degrees: original Roll/Pitch swapped, new Pitch minus90°. No chassis yaw integration. IMU debugging retains raw six-axis readings and relative yaw. OLED uses cached voltage, displays --V when invalid, and only refreshes in quiet disabled periods, at most once per60s after first idle refresh.
+For settings, disable first, then wait for each result before sending the next update:
 
-USB replies are enabled by default. UART0 needs `{"T":604,"echo":0,"uart":1,"usb":1}` before rid-based requests.
+```json
+{"T":809,"timeout_ms":3000,"rid":2,"reliable":true}
+```
 
-## Complete chassis CAN command set
+Both slots share one executor. When both have pending items they alternate; a new request does not preempt an operation already executing. The reliable slot prevents pending commands from being overwritten; **it does not guarantee successful action, network delivery or remote radio execution**. Query state after a timeout before retrying distance, turn or settings writes.
 
-Classic CAN2.0B,500kbit/s,29-bit extended data frames, DLC exactly8; no RTR or CAN FD. Request ID=`0x18EF0000 | node<<8 | op`. op bit7 selects reliable FIFO. bytes0–1 are uint16 sequence, little endian. All multi-byte fields below are little endian.
+`{"T":800}` requests a hard stop/disable, clears both slots and exits mission loops without normal queuing. It has no JSON execution ACK: query state afterward. `{"T":0}` only exits mission loops and is not a chassis stop.
 
-|op low7bits|T|bytes2..7|
-|---|---|---|
-|0|800|zero|
-|1|801|byte2 enable bool, rest0|
-|2|802|i16 left×100rpm, i16 right×100rpm, u8 acceleration, u8 flags|
-|3|803|i16 left mm/s, i16 right mm/s, acceleration, flags|
-|4|804|i16 v mm/s, i16 w mrad/s, acceleration, flags|
-|5|805|i16 distance mm, i16 speed mm/s, acceleration, flags|
-|6|806|i16 angle×100degrees, i16 speed mm/s, acceleration, flags|
-|7|807|u16 brightness0..1000, rest0|
-|8|808|zero; status|
-|9|809|u8 node, u8 max_speed in0.002m/s, u8 min_duty%, u8 timeout in10ms, u16 current|
-|10|810|zero; heartbeat|
-|11|811|byte2 hold bool, rest0|
-|12|809|u16 timeout_ms, rest0; supports100..60000ms|
+## Common operations
 
-For op2–6, flags bit7=1 selects physical acceleration in0.01m/s² (byte6=1..254), bit0 selects soft stopping; bits1–6 must be0. flags0 preserves legacy register acceleration. Distance range is−32.768..32.767m; angle−327.68..327.67degrees. Legacy op9 timeout cannot exceed2550ms; use op12 for3seconds. Its byte layout is unchanged.
+### Drive and stop
 
-ACK ID=`0x18EE0000 | node<<8 | op low7bits`, DLC3: seq u16, code u8 (0 success,1 reject). op0 only acknowledges receipt. op12 replies as12.
+Drive forward at0.05m/s with0.2m/s² acceleration:
 
-op8 also returns three DLC8 fragments, each starting with seq u16:
+```json
+{"T":804,"v":0.05,"w":0,"accel_mps2":0.2,"soft_stop":true}
+```
 
-|ID|bytes2..7|
-|---|---|
-|0x18EDnn00|ready,enabled,ID1 valid,ID2 valid,ID1 voltage×10,light%|
-|0x18EDnn01|i16 ID1 mm/s,i16 ID2 mm/s,ID1 status,ID2 status|
-|0x18EDnn02|i16 ID1 current_raw,i16 ID2 current_raw,ID1 current_valid,ID2 current_valid|
+v is m/s, positive forward; w is rad/s, positive counterclockwise. Normal motion enables automatically, so do not keep resending T801. ID1 is the left wheel, ID2 the right; public wheel speed is positive forward. The per-wheel hard cap is **0.32m/s**; continuous targets are scaled together when needed.
 
-Collect matching node/seq ACK and all fragments in any order. CAN does not include JSON temperature, tilt, configuration or state name. SDK0.4.0 requires the third fragment and times out against older firmware. Ignore unrelated frames.
+Ramp to zero using the selected acceleration:
 
-Example node1/seq42/v0.1/w0/a0.2/soft/reliable: ID18EF0184, data `2A 00 64 00 00 00 14 81`. Set3000ms while disabled: ID18EF018C, data `2B 00 B8 0B 00 00 00 00`.
+```json
+{"T":804,"v":0,"w":0,"accel_mps2":0.2,"soft_stop":true}
+```
 
-The NVS namespace and PlatformIO project identifier are `lyo-d42`; the display name is Lyo-D42. If the current namespace is absent, firmware reads legacy settings for upgrade compatibility. All new saves use the current namespace.
+For immediate disable:
+
+```json
+{"T":800}
+```
+
+accel_mps2 accepts0.01–5m/s² and accompanies each target; do not combine it with legacy register acc. soft_stop:false stops directly when the target is zero. Faults, T800 and watchdog expiry always disable directly. Use T803 for separate wheel m/s or T802 for wheel rpm; see the [chassis reference](json-reference.md#chassis).
+
+### Distance and turn
+
+From rest, move forward0.1m:
+
+```json
+{"T":805,"distance":0.1,"speed":0.03,"accel_mps2":0.2,"rid":10,"reliable":true}
+```
+
+From rest, turn90° counterclockwise:
+
+```json
+{"T":806,"degrees":90,"speed":0.03,"accel_mps2":0.2,"rid":11,"reliable":true}
+```
+
+Run these examples separately. distance accepts−100–100m, negative backward; degrees accepts−36000–36000°. speed is wheel speed,0.005 to the configured max_speed, at most0.32m/s. Long tasks are segmented; ground distance and angle require physical calibration.
+
+After the start result, keep sending T810 during motion, deceleration and hold until disabled or holding is ended. A successful start is not a completion result.
+
+### Heartbeat and hill hold
+
+While the chassis is enabled:
+
+```json
+{"T":810}
+```
+
+The default timeout is **3 seconds** without a valid control update. Use a control period around100ms. Streaming velocity updates already renew it; do not interleave extra heartbeat messages with each velocity target. Queries, light changes and settings do not renew it. T810 neither enables the chassis nor changes the target.
+
+Enable automatic hill hold:
+
+```json
+{"T":811,"hold":true,"rid":12,"reliable":true}
+```
+
+Driving remains available. At rest, hold uses current register60. Use hold:false to release torque after stopping. hill_hold is the policy switch; holding means position is actually held. Heartbeat remains required during holding.
+
+### Spotlight
+
+```json
+{"T":807,"brightness":0.1,"rid":13,"reliable":true}
+```
+
+brightness is0–1. Zero is fully off; positive values map from the configured minimum PWM to100%, with a default minimum of **10%**. brightness is not a direct PWM percentage. Change the minimum using T809 below.
+
+### Save chassis settings
+
+Disable and wait for success:
+
+```json
+{"T":801,"enable":false,"rid":20,"reliable":true}
+```
+
+Then save only the fields to change, for example a10% minimum PWM and a3-second timeout:
+
+```json
+{"T":809,"min_duty":0.1,"timeout_ms":3000,"rid":21,"reliable":true}
+```
+
+Omitted fields keep their current values. [T809](json-reference.md#chassis) has a complete example. Ranges: can_id1–127, max_speed0.01–0.32m/s, min_duty0.01–1, integer timeout_ms100–60000ms and current1–1000 (register units, not amperes).
+
+Success reports ok:true,saved:true. Settings update in boot.mission instead of appending duplicates. Startup restores settings without motion; rejected saves preserve the original settings.
+
+### Read wheels and onboard IMU
+
+Read chassis state:
+
+```json
+{"T":808,"rid":30,"reliable":true}
+```
+
+Read the six-axis sensor:
+
+```json
+{"T":740,"rid":31,"reliable":true}
+```
+
+Check each wheel's valid flag before using mps, voltage or temperature_c. Top-level left_mps/right_mps are targets; measured speeds are in wheels. current_raw requires current_valid:true and is not calibrated amperes.
+
+tilt provides gravity-based roll/pitch in degrees without heading. T740 returns raw XYZ acceleration (g), XYZ angular velocity (°/s) and temperature (°C), without heading or integrated orientation. An absent sensor returns imu_not_present.
+
+For continuous monitoring, use GET /api/chassis or GET /api/imu directly. These endpoints avoid command slots and do not renew motion heartbeat.
+
+## ESP-NOW and other functions
+
+[ESP-NOW communication](esp-now.md) explains peers, authorization, chat, JSON sending, MAC deletion and persistence. The [full ESP-NOW reference](json-reference.md#espnow) contains copyable T410–422 examples.
+
+The [complete functional reference](json-reference.md) also groups bus devices, servos, networking and mission scripts. Extension examples use ID3/ID4; change them for your hardware. ID1/ID2 remain chassis wheels. Use chassis commands for normal driving; raw stepper debugging takes control away from the chassis state machine and requires explicit output disable before leaving.
+
+## Handle errors
+
+| Result | Next step |
+| --- | --- |
+| disable chassis before configuration | Send T801 disable, wait for success, then save T809 |
+| position move requires stationary wheels | Stop and confirm stationary wheels before a position task |
+| expired command or watchdog | Check update period, queue delay and connection; resume only with a fresh intended target |
+| HTTP429 | Reliable queue is full and this request was rejected; reduce rate and wait for pending results |
+| A different rid | It belongs to another request; check for competing clients instead of treating it as success |
+| ESP-NOW submission succeeds but nothing happens remotely | Check channel, MAC, reception, JSON permission and allowlist; local submission is not remote execution |
+
+Fault handling, braking, ground accuracy and radio behavior need hardware validation. Software replies do not replace checking physical state.

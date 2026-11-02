@@ -132,6 +132,7 @@ plugins:
                         - 网页控制台: reference/bus-devices/robocore-s3/web-console.md
                         - 总线设备控制: reference/bus-devices/robocore-s3/devices.md
                         - JSON 接口: reference/bus-devices/robocore-s3/json-api.md
+                        - 完整 JSON 功能指令: reference/bus-devices/robocore-s3/json-reference.md
                         - 网页自动化脚本: reference/bus-devices/robocore-s3/automation.md
                         - 电脑/上位机控制: reference/bus-devices/robocore-s3/python.md
                         - Arduino 单元例程:
@@ -196,7 +197,10 @@ plugins:
                         - reference/robots/lyo-d42/index.md
                         - 快速开始与网页控制: reference/robots/lyo-d42/quickstart.md
                         - 硬件与供电: reference/robots/lyo-d42/hardware.md
-                        - JSON / CAN 协议: reference/robots/lyo-d42/api.md
+                        - 3D 模型与 URDF 素材: reference/robots/lyo-d42/models.md
+                        - JSON 接口: reference/robots/lyo-d42/api.md
+                        - 完整 JSON 功能指令: reference/robots/lyo-d42/json-reference.md
+                        - ESP-NOW 通信: reference/robots/lyo-d42/esp-now.md
                         - 上位机开发: reference/robots/lyo-d42/host.md
                         - USB CDC 与 UART: reference/robots/lyo-d42/usb-cdc.md
                         - CAN 总线通信: reference/robots/lyo-d42/can.md
@@ -322,7 +326,8 @@ plugins:
                         - Power and Board Resources: reference/bus-devices/robocore-s3/hardware.md
                         - Web Console: reference/bus-devices/robocore-s3/web-console.md
                         - Bus Devices: reference/bus-devices/robocore-s3/devices.md
-                        - JSON API: reference/bus-devices/robocore-s3/json-api.md
+                        - JSON Interface: reference/bus-devices/robocore-s3/json-api.md
+                        - Complete JSON Commands: reference/bus-devices/robocore-s3/json-reference.md
                         - Web Automation: reference/bus-devices/robocore-s3/automation.md
                         - PC / Host Control: reference/bus-devices/robocore-s3/python.md
                         - Arduino Examples:
@@ -378,7 +383,10 @@ plugins:
                         - reference/robots/lyo-d42/index.md
                         - Quick Start: reference/robots/lyo-d42/quickstart.md
                         - Hardware: reference/robots/lyo-d42/hardware.md
-                        - JSON / CAN API: reference/robots/lyo-d42/api.md
+                        - 3D Models and URDF Assets: reference/robots/lyo-d42/models.md
+                        - JSON Interface: reference/robots/lyo-d42/api.md
+                        - Complete JSON Commands: reference/robots/lyo-d42/json-reference.md
+                        - ESP-NOW Communication: reference/robots/lyo-d42/esp-now.md
                         - Host SDKs: reference/robots/lyo-d42/host.md
                         - USB CDC / UART: reference/robots/lyo-d42/usb-cdc.md
                         - CAN Communication: reference/robots/lyo-d42/can.md

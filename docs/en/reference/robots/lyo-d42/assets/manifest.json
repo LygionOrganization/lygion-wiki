@@ -1,7 +1,7 @@
 {
   "product": "Lyo-D42",
-  "version": "0.4.0",
-  "release_status": "candidate",
+  "version": "1.0.0",
+  "release_status": "final",
   "hardware_validated": false,
   "board": "ESP32-S3 8MB flash / 8MB OPI PSRAM",
   "firmware": {
@@ -15,17 +15,24 @@
       "bytes": 3072,
       "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c"
     },
+    "boot_app0.bin": {
+      "offset": "0xE000",
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
     "firmware.bin": {
       "offset": "0x10000",
-      "bytes": 1450080,
-      "sha256": "69616545884e19e85e6723d6579d44022f393f194ec2a1746bba5ed3ffdeb9c0"
+      "bytes": 1498272,
+      "sha256": "250367686e9e7ec7fc6f495aef0b6e18ef4705f3ea80d7eaf79ad4d52ca5c61e"
     }
   },
   "build_inputs": {
+    "include/BootSettings.h": "fdaa66e04b7bcb1c179f9f6ad084c7c6ae5bda5bb209a294d410fd8a97721ecd",
     "include/BusGuard.h": "2eff23fe5ae3264c00b6e773b49071666b89418627218f75edafa299815944dd",
     "include/ChassisMath.h": "8ae2deaa84936f8e1611a71e38302c56c1eb11267a3597f0ff2baf60a4ccc5e5",
     "include/CommandLineBuffer.h": "fc27c37a4cc2054676ffe872e508560e1008570853d0479368a03579627857eb",
     "include/DualSlot.h": "58b2b6d80a7215011f8de1ee9bd1cc6e4ece6bdbb8dda798b72a39edf53dcc7a",
+    "include/EspNowPolicy.h": "123817480eed0a4bd76c54c80d57699e30361115c57db34600df11f27d480f0b",
     "include/I2cGuard.h": "8c0fe71e5f10a19a221c9fa891f31a38ce210de997816ac9e7f7c3cd291a6935",
     "include/IdleDisplayPolicy.h": "2537110242ecb623dcf171d7f4126cc1b1b160793fab7fb003754b85cfbabeb9",
     "include/MissionApi.h": "9b83d7c1580f6ea2293de7c8d25b29ee714181edff065e8ad4a8e157437d63c5",
@@ -84,49 +91,54 @@
     "lib/README": "9e753e4bef2bb4c7a3784561f50d0c42ceb7bd0c65f183e73209e86ec9892192",
     "lib/RoboCoreSupport/library.properties": "61a2dc973f6c9a71b350dfc1858ea15e220b2624150a087d512a9c67a2d18434",
     "lib/RoboCoreSupport/src/OptionalQMI8658.h": "20327bc0f9f0053c86496e8e45a2d17a11abea2c298bb5b205d9f81a43e4b41d",
-    "platformio.ini": "96082f528fde6da2ab702af10e3af86d3be2704d7e84f09f4f5f6155e70916d4",
+    "platformio.ini": "935a0fb8d9a8e4f330f2e3ee8531fef2bc8ddbc0b440ae066463ba4aa71a183c",
+    "release.json": "454971c1674a19e12b1c75509d8f0121eea22952a11ce03533edd0dcb7ec7fe4",
     "src/Arm_page.h": "23400a1981a4fe8a18bdfa0586464a7d9475d8cf4975ccaa78cefb4ba345ff2d",
     "src/BodyCtrl.cpp": "3067c5931ef637e4a961be597571bde573dbb191e0588d21c76b2f384e503c54",
     "src/BodyCtrl.h": "32e491e30b709b3952659bfb5193d34f0653dd9ed231bdd4126cf9cf9d1242c1",
     "src/BusDevices.cpp": "53ede78b8b3eacf0ede9e759f1cee5d826ed2b63efa66f3791ae7303095f2501",
     "src/BusDevices.h": "6e20b91f9971b023acad8706618c433c44f9c97d50751f969f46ea339dd09775",
-    "src/ButtonUI.h": "831903219a9b832eba68a65068aaa421c96aee4429b8c80ddc04228eb93edf4d",
+    "src/ButtonUI.h": "e71d764a6a7052e8715c6937df3c85ba61cee25e4f15070f005559b05c06e46d",
     "src/Can.h": "fc007e044101609f1d0be8d39118572b53854865d678f873ec5a0bf464143c65",
-    "src/Config.h": "0f2ae9c506dc3b7df82658932db986f22d7d9a97d16712b30d024037f9780d4e",
-    "src/FilesCtrl.cpp": "62b41292de5f892a8fecf04fcb45665e1f55d7987c507e8dffe8e5302ba4d265",
-    "src/FilesCtrl.h": "321c7d2c736ccb8b39eb8476d1f15dced8b8ea2303f16ec8249dacbe4f95f464",
+    "src/Config.h": "9aef8a25fdea3e9e625c77a8a99b91f2f3771b274268bf9f1d7ccd653af3975b",
+    "src/FilesCtrl.cpp": "db4106bfe8b52501741b5c9a8051da959769528e61470b4b8f038b6cf13ae418",
+    "src/FilesCtrl.h": "287f0e1701958afbcefe4958803afb8273ab4eeb34b6a2dd39b4135c9c9e738b",
     "src/jointsCtrl.cpp": "fd043ac6f8dabf72f39e36e1fc3899e2e80f38dfe4b2d204b7be5bba6fc171bc",
     "src/jointsCtrl.h": "c3c8af2bef664b559b0d97dc7d065c619664b925a26ba83f7289bba59aa9ad40",
-    "src/LyoD42.cpp": "5d2100eac2b818d70fd427f47df887db9d9679c105f1e33428478c1f7354c414",
-    "src/LyoD42.h": "5d0a1de19db9a5ed1272ce296ae61949be337ad64efdb8c9927644b27cab127c",
-    "src/main.cpp": "4fe546707efd7016a1d9448fe8cadf8efb504031ce75104e2c82703c70ecdf78",
+    "src/LyoD42.cpp": "3822d524acfa3562d2061f9bb11cb8ce30b3ec05e6578609bc3325496cef247d",
+    "src/LyoD42.h": "19239cdbdfbbfe0d3b301ea9632cf2890734754deca98d5ed2bb625a01c8342c",
+    "src/main.cpp": "324f85779a5b919e302142b54f180ace42f3a76762a48e49cf4df147f7847108",
     "src/MissionStorage.h": "cc619d09020b516188bedae45d391cd5eba22ed1196b2f90e9f0c0581e0e1f1b",
     "src/RGBLight.cpp": "633ef2038823886615c8d942572a89d44e9fc416a3ceff4d6ae8f3763b6b63be",
     "src/RGBLight.h": "f5cde336e75f5101de4fd900bfbf7ac12b46754d03d74558f7e521e8689b00c0",
     "src/ScreenCtrl.cpp": "66fbd6f98ddd6e01b0036a01c8e4bf07ce35ec4d9a98357ba44f226c20a72773",
     "src/ScreenCtrl.h": "d2f41d372d711c15b23f05edc7f7cd0ccccf26ca732705b0f4ec600f34c3b970",
     "src/src.ino": "5cef6c5ff273e59d1bcbf0b3352415f3bfe3a597f425614c4ad8e212825019d1",
-    "src/Web_page.h": "9dcbe8fdc461721e708430c492b050ced2ab524ce3c4eddf9786f598fdfa9561",
-    "src/Wireless.cpp": "c89c9d0067f9cfa4e2c4529f4b3080269b0c7a5e5ae088b7d29239cd3c295b53",
-    "src/Wireless.h": "9f44e68d7487911126b4b829b107126187d0aa94f13de6250b721beb555f6cad",
+    "src/Web_page.h": "93d0687be74a39d219db7219de96df16ae91368a20d145d88ab9b00ef6e1077b",
+    "src/Wireless.cpp": "eb94a7fcfc75975d25d32b1e4dbb56fa6ed2d8cbff81d42320e6d6106d0750b0",
+    "src/Wireless.h": "62241860065a1c4507dce6d7a226559b202790d658afcfda8b4ca4fc60030e75",
     "tools/pio_python_path.py": "0206ae15a84479d63ea0f42dba7b4c46121c9139eebb4cbfc2e6c7c0c92f9250"
   },
   "artifacts": {
-    "Lyo-D42-0.4.0-firmware.zip": {
-      "bytes": 921330,
-      "sha256": "7d46a7ae166380de51735ea6e19f77af9551a951ffa6e35911fce6eb6f5d73ed"
+    "Lyo-D42-1.0.0-firmware.zip": {
+      "bytes": 1126931,
+      "sha256": "358f2139af6978f7f8c55869113b6ccaa29f5b6b88d2bb8082f56ddd3831c9c3"
     },
-    "Lyo-D42-0.4.0-python-sdk.zip": {
+    "Lyo-D42-1.0.0-download-tool-windows.zip": {
+      "bytes": 18378289,
+      "sha256": "07aa1e8a55f4e96928225edcd23ab727c0359687bbb3418330ec431cc8cadf80"
+    },
+    "Lyo-D42-1.0.0-python-sdk.zip": {
       "bytes": 21756,
-      "sha256": "de8d7c81f17101e44ffaa007776efb7b81ded14eb8856d18be2584dba1de8fca"
+      "sha256": "1c77dc1f34e52798c8533150e3df7d4c7abf1480e480d8b4b83b0ec377da8e92"
     },
-    "Lyo-D42-0.4.0-rust-sdk.zip": {
-      "bytes": 30154,
-      "sha256": "751a258ace935ff477e22cf521ab0c32c6bb0a6c172b3a56ee14792046a34c6c"
+    "Lyo-D42-1.0.0-rust-sdk.zip": {
+      "bytes": 30201,
+      "sha256": "998aebfd53d16e0cf9ef07c230e1ff67d7e210c4aa93d01755864d6623006e65"
     },
-    "Lyo-D42-0.4.0-source.zip": {
-      "bytes": 688866,
-      "sha256": "db723155aabc7c9c3e80d3481a1e27cb62619de457f16abbf1a7e61d6d4e28cc"
+    "Lyo-D42-1.0.0-source.zip": {
+      "bytes": 761384,
+      "sha256": "6e9250ebddde23a37619ff8beb65e4d4ebcd620ac318f4c1ea7d0c4d82d6b3a7"
     }
   }
 }
