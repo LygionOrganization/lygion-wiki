@@ -201,7 +201,8 @@ plugins:
                         - JSON 接口: reference/robots/lyo-d42/api.md
                         - 完整 JSON 功能指令: reference/robots/lyo-d42/json-reference.md
                         - ESP-NOW 通信: reference/robots/lyo-d42/esp-now.md
-                        - 上位机开发: reference/robots/lyo-d42/host.md
+                        - Wi-Fi 与网页控制: reference/robots/lyo-d42/wifi.md
+                        - JSON 与上位机开发: reference/robots/lyo-d42/host.md
                         - USB CDC 与 UART: reference/robots/lyo-d42/usb-cdc.md
                         - CAN 总线通信: reference/robots/lyo-d42/can.md
                         - 进阶二次开发: reference/robots/lyo-d42/development.md
@@ -387,7 +388,8 @@ plugins:
                         - JSON Interface: reference/robots/lyo-d42/api.md
                         - Complete JSON Commands: reference/robots/lyo-d42/json-reference.md
                         - ESP-NOW Communication: reference/robots/lyo-d42/esp-now.md
-                        - Host SDKs: reference/robots/lyo-d42/host.md
+                        - Wi-Fi and Web Control: reference/robots/lyo-d42/wifi.md
+                        - JSON and Host Development: reference/robots/lyo-d42/host.md
                         - USB CDC / UART: reference/robots/lyo-d42/usb-cdc.md
                         - CAN Communication: reference/robots/lyo-d42/can.md
                         - Development: reference/robots/lyo-d42/development.md
