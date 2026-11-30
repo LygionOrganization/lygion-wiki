@@ -195,18 +195,29 @@ plugins:
                     - reference/robots/index.md
                     - Lyo-D42:
                         - reference/robots/lyo-d42/index.md
-                        - 快速开始与网页控制: reference/robots/lyo-d42/quickstart.md
-                        - 硬件与供电: reference/robots/lyo-d42/hardware.md
-                        - 3D 模型与 URDF 素材: reference/robots/lyo-d42/models.md
-                        - JSON 接口: reference/robots/lyo-d42/api.md
-                        - 完整 JSON 功能指令: reference/robots/lyo-d42/json-reference.md
-                        - ESP-NOW 通信: reference/robots/lyo-d42/esp-now.md
-                        - Wi-Fi 与网页控制: reference/robots/lyo-d42/wifi.md
-                        - JSON 与上位机开发: reference/robots/lyo-d42/host.md
-                        - USB CDC 与 UART: reference/robots/lyo-d42/usb-cdc.md
-                        - CAN 总线通信: reference/robots/lyo-d42/can.md
-                        - 进阶二次开发: reference/robots/lyo-d42/development.md
-                        - 故障排查: reference/robots/lyo-d42/faq.md
+                        - 开箱试车:
+                            - 用手机第一次试车: reference/robots/lyo-d42/quickstart.md
+                            - 接入局域网: reference/robots/lyo-d42/wifi.md
+                        - 供电与接口: reference/robots/lyo-d42/hardware.md
+                        - 接上位机:
+                            - 选择接口与下载 SDK: reference/robots/lyo-d42/host.md
+                            - 运行上位机例程: reference/robots/lyo-d42/examples.md
+                            - 安装和使用 Python 库: reference/robots/lyo-d42/python-libraries.md
+                            - USB CDC 和 WebSocket 例程: reference/robots/lyo-d42/json-examples.md
+                            - Linux SPI CAN 例程: reference/robots/lyo-d42/linux-spi-can-examples.md
+                            - 让 AI 帮我写程序: reference/robots/lyo-d42/ai.md
+                            - 用 USB 读状态和试车: reference/robots/lyo-d42/usb-cdc.md
+                            - 用 CAN 读状态和试车: reference/robots/lyo-d42/can.md
+                            - 树莓派与双通道 CAN HAT+: reference/robots/lyo-d42/pi-can.md
+                        - 按现象排查: reference/robots/lyo-d42/faq.md
+                        - 接口与扩展参考:
+                            - CAN 帧与字节表: reference/robots/lyo-d42/can-reference.md
+                            - JSON 接口: reference/robots/lyo-d42/api.md
+                            - 完整 JSON 功能指令: reference/robots/lyo-d42/json-reference.md
+                            - 3D 模型与 URDF: reference/robots/lyo-d42/models.md
+                            - ESP-NOW 通信: reference/robots/lyo-d42/esp-now.md
+                            - Arduino 独立例程: reference/robots/lyo-d42/arduino-examples.md
+                            - 固件开发: reference/robots/lyo-d42/development.md
                     - LinkArm-M:
                         - reference/robots/linkarm-m/index.md
                         - 快速开始: reference/robots/linkarm-m/quickstart.md
@@ -390,8 +401,16 @@ plugins:
                         - ESP-NOW Communication: reference/robots/lyo-d42/esp-now.md
                         - Wi-Fi and Web Control: reference/robots/lyo-d42/wifi.md
                         - JSON and Host Development: reference/robots/lyo-d42/host.md
+                        - Host Examples: reference/robots/lyo-d42/examples.md
+                        - Python Libraries: reference/robots/lyo-d42/python-libraries.md
+                        - USB CDC and WebSocket Examples: reference/robots/lyo-d42/json-examples.md
+                        - Linux SPI CAN Examples: reference/robots/lyo-d42/linux-spi-can-examples.md
+                        - AI-Assisted Development: reference/robots/lyo-d42/ai.md
                         - USB CDC / UART: reference/robots/lyo-d42/usb-cdc.md
                         - CAN Communication: reference/robots/lyo-d42/can.md
+                        - Raspberry Pi and CAN HAT+: reference/robots/lyo-d42/pi-can.md
+                        - CAN Frame Reference: reference/robots/lyo-d42/can-reference.md
+                        - Standalone Arduino Examples: reference/robots/lyo-d42/arduino-examples.md
                         - Development: reference/robots/lyo-d42/development.md
                         - Troubleshooting: reference/robots/lyo-d42/faq.md
                     - LinkArm-M:

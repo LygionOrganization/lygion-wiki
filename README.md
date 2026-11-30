@@ -22,23 +22,13 @@ This repository is built with [MkDocs](https://www.mkdocs.org/) and is intended 
 
 https://lygion.ai
 
-## Language selection
+## Local preview
 
-The neutral homepage chooses Simplified Chinese for `zh-CN`, `zh-SG` and `zh-Hans` browser preferences; other browser languages start in English. A manual language-menu selection takes priority and is remembered on this site. Direct links to Chinese or English documentation keep their URL language.
-
-Language links carry an explicit selection marker so switching also works when browser storage is unavailable. The destination consumes this marker without dropping other query parameters or fragments. The language-picker click handler preserves the translated page URL instead of allowing the theme to remap it through its sitemap. Canonical and alternate metadata URLs stay unchanged.
-
-Run the dependency-free regression test with Node.js:
+From the repository root, run the following in PowerShell. If the `venv` directory does not exist yet, create it with `python -m venv venv`.
 
 ```powershell
-node tests/language-redirect.test.cjs
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m mkdocs serve
 ```
 
-Browser tests require Playwright and Chrome/Chromium. Set `CHROME_PATH` to override the Windows Chrome default. After strict builds, test both deployment paths:
-
-```powershell
-.venv/Scripts/python.exe -m mkdocs build --strict --site-dir site-aliyun
-node tests/language-switch.browser.cjs site-aliyun /
-.venv/Scripts/python.exe -m mkdocs build -f mkdocs.github-pages.yml --strict --site-dir site-github-pages
-node tests/language-switch.browser.cjs site-github-pages /lygion-wiki/
-```
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser. MkDocs reloads the preview when you save changes under `docs/`. Press `Ctrl+C` in the terminal to stop the server. For later sessions, run only the `serve` command unless the dependencies have changed.

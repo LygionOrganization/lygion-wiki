@@ -141,16 +141,16 @@
       "sha256": "7eb4454583b568a3bc80ceae76c6a8aebfa2ee63dd822799d3b5a7146436b415"
     },
     "Lyo-D42-1.0.0-python-sdk.zip": {
-      "bytes": 23859,
-      "sha256": "4211022808bbb67240a50f4027387c02f8ebb3117fb4fa77335c783d3a94cd9f"
+      "bytes": 24540,
+      "sha256": "424d6a57b8cfa9ee8b0f518910d9b39c8f0306fe9851f038a774697237298e23"
     },
     "Lyo-D42-1.0.0-rust-sdk.zip": {
-      "bytes": 31902,
-      "sha256": "5341693c7f1e34ad2de70312ae68a614c3e2fc418498ae587244e86a98cd981b"
+      "bytes": 32327,
+      "sha256": "91cecbb6304401e4ef70754f7b62d80674bb8e9bdbe3888eb6d2b9ff821e00a1"
     },
     "Lyo-D42-1.0.0-source.zip": {
-      "bytes": 692954,
-      "sha256": "051a77a6c6450c64fce77171877cabd48590c24345ac1bbfe22973ebd57cd1f0"
+      "bytes": 778276,
+      "sha256": "772a5af3517dca84797beae0e4bb069ba27e409d9c9065aaec0362aa514a8ad7"
     }
   }
 }
