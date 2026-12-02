@@ -3,6 +3,16 @@ site_description: Product documentation, tutorials, reference guides, and open-s
 site_url: https://wiki.lygion.ai/
 
 exclude_docs: |
+  /reference/robots/lyo-d42/assets/USB_02.png
+  /reference/robots/lyo-d42/assets/USB_01.png
+  /reference/robots/lyo-d42/assets/TOP_INTERFACES.png
+  /reference/robots/lyo-d42/assets/MAIN.png
+  /reference/robots/lyo-d42/assets/lyo-d42.png
+  /reference/robots/lyo-d42/assets/CAN_02.png
+  /reference/robots/lyo-d42/assets/CAN_01.png
+  /reference/robots/lyo-d42/assets/BATTERY.png
+  /reference/robots/lyo-d42/assets/BACK_5S2P.png
+  /reference/robots/lyo-d42/assets/BACK_5S1P.png
   reference/bus-devices/robot-driver-with-esp32s3-lite/PDF文档（251018）/*
   reference/bus-devices/ttl-node-a/TTL_Node_(A)_使用文档.pdf
   reference/robots/linkarm-lt/文档/*
@@ -196,11 +206,13 @@ plugins:
                     - Lyo-D42:
                         - reference/robots/lyo-d42/index.md
                         - 开箱试车:
-                            - 用手机第一次试车: reference/robots/lyo-d42/quickstart.md
+                            - 用手机测试底盘移动: reference/robots/lyo-d42/quickstart.md
                             - 接入局域网: reference/robots/lyo-d42/wifi.md
                         - 供电与接口: reference/robots/lyo-d42/hardware.md
-                        - 接上位机:
+                        - 结构件开发: reference/robots/lyo-d42/mechanical.md
+                        - 上位机开发:
                             - 选择接口与下载 SDK: reference/robots/lyo-d42/host.md
+                            - 用摄像头遥控底盘（teleop_example）: reference/robots/lyo-d42/teleop-example.md
                             - 运行上位机例程: reference/robots/lyo-d42/examples.md
                             - 安装和使用 Python 库: reference/robots/lyo-d42/python-libraries.md
                             - USB CDC 和 WebSocket 例程: reference/robots/lyo-d42/json-examples.md
@@ -208,7 +220,6 @@ plugins:
                             - 让 AI 帮我写程序: reference/robots/lyo-d42/ai.md
                             - 用 USB 读状态和试车: reference/robots/lyo-d42/usb-cdc.md
                             - 用 CAN 读状态和试车: reference/robots/lyo-d42/can.md
-                            - 树莓派与双通道 CAN HAT+: reference/robots/lyo-d42/pi-can.md
                         - 按现象排查: reference/robots/lyo-d42/faq.md
                         - 接口与扩展参考:
                             - CAN 帧与字节表: reference/robots/lyo-d42/can-reference.md
@@ -393,26 +404,30 @@ plugins:
                     - reference/robots/index.md
                     - Lyo-D42:
                         - reference/robots/lyo-d42/index.md
-                        - Quick Start: reference/robots/lyo-d42/quickstart.md
-                        - Hardware: reference/robots/lyo-d42/hardware.md
-                        - 3D Models and URDF Assets: reference/robots/lyo-d42/models.md
-                        - JSON Interface: reference/robots/lyo-d42/api.md
-                        - Complete JSON Commands: reference/robots/lyo-d42/json-reference.md
-                        - ESP-NOW Communication: reference/robots/lyo-d42/esp-now.md
-                        - Wi-Fi and Web Control: reference/robots/lyo-d42/wifi.md
-                        - JSON and Host Development: reference/robots/lyo-d42/host.md
-                        - Host Examples: reference/robots/lyo-d42/examples.md
-                        - Python Libraries: reference/robots/lyo-d42/python-libraries.md
-                        - USB CDC and WebSocket Examples: reference/robots/lyo-d42/json-examples.md
-                        - Linux SPI CAN Examples: reference/robots/lyo-d42/linux-spi-can-examples.md
-                        - AI-Assisted Development: reference/robots/lyo-d42/ai.md
-                        - USB CDC / UART: reference/robots/lyo-d42/usb-cdc.md
-                        - CAN Communication: reference/robots/lyo-d42/can.md
-                        - Raspberry Pi and CAN HAT+: reference/robots/lyo-d42/pi-can.md
-                        - CAN Frame Reference: reference/robots/lyo-d42/can-reference.md
-                        - Standalone Arduino Examples: reference/robots/lyo-d42/arduino-examples.md
-                        - Development: reference/robots/lyo-d42/development.md
+                        - Getting Started:
+                            - Test Chassis Movement with Your Phone: reference/robots/lyo-d42/quickstart.md
+                            - Wi-Fi and Web Control: reference/robots/lyo-d42/wifi.md
+                        - Power and Interfaces: reference/robots/lyo-d42/hardware.md
+                        - Mechanical Integration: reference/robots/lyo-d42/mechanical.md
+                        - Host Development:
+                            - Connections and SDK Downloads: reference/robots/lyo-d42/host.md
+                            - Drive with a Live Camera Feed (teleop_example): reference/robots/lyo-d42/teleop-example.md
+                            - Host Examples: reference/robots/lyo-d42/examples.md
+                            - Python Libraries: reference/robots/lyo-d42/python-libraries.md
+                            - USB CDC and WebSocket Examples: reference/robots/lyo-d42/json-examples.md
+                            - Linux SPI CAN Examples: reference/robots/lyo-d42/linux-spi-can-examples.md
+                            - AI-Assisted Development: reference/robots/lyo-d42/ai.md
+                            - USB CDC / UART: reference/robots/lyo-d42/usb-cdc.md
+                            - CAN Communication: reference/robots/lyo-d42/can.md
                         - Troubleshooting: reference/robots/lyo-d42/faq.md
+                        - Advanced Reference:
+                            - CAN Frame Reference: reference/robots/lyo-d42/can-reference.md
+                            - JSON Interface: reference/robots/lyo-d42/api.md
+                            - Complete JSON Commands: reference/robots/lyo-d42/json-reference.md
+                            - 3D Models and URDF Assets: reference/robots/lyo-d42/models.md
+                            - ESP-NOW Communication: reference/robots/lyo-d42/esp-now.md
+                            - Standalone Arduino Examples: reference/robots/lyo-d42/arduino-examples.md
+                            - Firmware Development: reference/robots/lyo-d42/development.md
                     - LinkArm-M:
                         - reference/robots/linkarm-m/index.md
                         - Quick Start: reference/robots/linkarm-m/quickstart.md
@@ -473,6 +488,7 @@ validation:
   anchors: warn
 
 not_in_nav: |
+  en/reference/robots/lyo-d42/pi-can.md
   assets/files/robocore-s3/AGENTS.md
   en/reference/bus-devices/robot-driver-with-esp32s3-lite/http-wireless-communication.md
   en/reference/bus-devices/robot-driver-with-esp32s3-lite/sbus-development.md

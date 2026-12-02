@@ -2,6 +2,15 @@
 
 Use the chassis Type-C USB port if you have a USB data cable. If your host already has CAN, follow the [CAN guide](can.md). Verify a reply before running a motion example. The [host examples](examples.md) list the required dependencies, commands, and expected results.
 
+| What do you want to do? | Start here |
+| --- | --- |
+| Control the chassis from a computer or host USB port | [Read status and test motion over USB](usb-cdc.md) |
+| Verify a chassis reply over SocketCAN | [Control the chassis over CAN](can.md) |
+| Drive with a live USB camera feed | [Run teleop_example over USB CDC or CAN](teleop-example.md) |
+| Build your own browser controls | [Use AI to build a local web interface](ai.md#local-gui) |
+| Start a Python script or resolve an import error | [Install and use the Python library](python-libraries.md) |
+| Build frames or use another language | [JSON interface](api.md) · [CAN frame reference](can.md#can-frame-reference) |
+
 ## Start with JSON, without an SDK
 
 A computer or SBC can send one JSON object followed by a newline over USB CDC. `T` selects the command and `rid` matches its reply. Open a terminal in a directory of your choice, such as `lyo-d42-demo/`. Install `pyserial` in a virtual environment. `json` and `time` come with Python.
@@ -72,7 +81,7 @@ Use the SDKs below when you want high-level methods or CAN adapter support. They
 
 ## Downloads
 
-- [Current examples and SDKs](assets/lyo-d42-examples.zip) for USB CDC, WebSocket, Linux SocketCAN, peripheral JSON, ESP-NOW, and Arduino
+- [Current examples and SDKs](assets/lyo-d42-examples.zip) with teleop_example, plus USB CDC, WebSocket, Linux SocketCAN, peripheral JSON, ESP-NOW, and Arduino examples
 - [Released firmware source, SDKs, and original examples](assets/Lyo-D42-1.0.0-source.zip). Use the current examples archive above for `examples/python/linux_spi_can/`.
 - [Python SDK](assets/Lyo-D42-1.0.0-python-sdk.zip)
 - [Rust SDK](assets/Lyo-D42-1.0.0-rust-sdk.zip)
