@@ -6,6 +6,10 @@ For your first test, connect your phone to the chassis access point. Raise the d
 
 To write your own control program, use a computer or onboard SBC as the host. Connect over USB CDC or CAN and start with the [host examples](examples.md).
 
+## Get help with troubleshooting or development
+
+Download the [full project source](assets/Lyo-D42-1.0.0-source.zip), extract it, and open the folder containing `AGENTS.md` in your AI coding tool. Try asking, “Read AGENTS.md first. I connected the chassis over USB. How can I tell whether my computer is receiving status from both wheels?” For an error, include your operating system, connection, command, and error message. To extend an example, try the browser controller in the [AI development guide](ai.md).
+
 ## What equipment do I have?
 
 | Equipment and goal | Connection | What you can do |
@@ -16,6 +20,6 @@ To write your own control program, use a computer or onboard SBC as the host. Co
 | Linux host with a CAN interface | Connect a CAN adapter or onboard transceiver to the chassis | [Verify a reply and test movement](can.md) |
 | Host and USB camera for driving with video | Connect the camera to the host, then connect the host to the chassis over USB CDC or CAN | [Run teleop_example to drive from a browser with live video](teleop-example.md) |
 
-Connect directly to the chassis access point for a bench test. If you have a router, put the chassis and your phone or computer on the same LAN to reach the driving page. Before mounting an onboard host, check its power requirements. The top power contacts expose the 5S battery voltage. If the host needs a regulated supply, size a DC–DC converter for its input voltage and peak load. See [Power and interfaces](hardware.md).
+Connect directly to the chassis access point for a bench test. If you have a router, put the chassis and your phone or computer on the same LAN to reach the driving page. The two 20-series rails accept mounts for a host, cameras, sensors, or LiDAR. Before mounting an onboard host, check its power requirements. The top power contacts expose the 5S battery voltage. If the host needs a regulated supply, size a DC–DC converter for its input voltage and peak load. See [Power and interfaces](hardware.md).
 
 For chassis dimensions, mounting drawings, and downloads, see [Mechanical integration](mechanical.md). To write a program or find the SDKs, see [Host development](host.md). For help with faults, see [Troubleshooting](faq.md).

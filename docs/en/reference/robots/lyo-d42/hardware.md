@@ -20,14 +20,14 @@ Check third-party packs against the physical case dimensions. Oversized packs su
 
 - [Third-party Tmall listing](https://detail.tmall.com/item.htm?id=1045270972819). Choose the DEWALT-compatible 10-cell 4.0 Ah or 5-cell 2.0 Ah option.
 - [DEWALT DCB205 on Amazon](https://www.amazon.com/dp/B00KWRM5Z4). Choose the 20V MAX 5 Ah option.
-- [Third-party slide-on pack on Amazon](https://www.amazon.com/dp/B0HGKKDXRW). Check the interface, case dimensions, and voltage before ordering.
+- [Third-party slide-on pack on Amazon](https://www.amazon.com/dp/B0HGKKDXRW). This pack fits the chassis and supplies the required voltage.
 - [Third-party USB-C rechargeable pack on Taobao](https://item.taobao.com/item.htm?id=945850278960&skuId=6018592118631). Look for the 10-cell DEWALT DCB200 Type-C option labeled `6.0A`.
 
 Supply a charger rated for the battery model you purchase. If the pack has a USB-C charging input, you can use a phone or laptop charger that meets the battery maker's charging protocol and power requirements. Confirm the listing specifications and option before ordering.
 
-## Power an onboard host
+## Power equipment mounted on the chassis
 
-The chassis top power contacts expose battery voltage. Check the host or DC–DC converter against the full **15–21 V** range. Size the supply for the startup peak and sustained load of the host and its peripherals, then verify it under load.
+The top connector pins marked **+** and **−** supply battery voltage directly. Check the host or DC–DC converter against the full **15–21 V** range. Size the supply for the startup peak and sustained load of the host and its peripherals, then verify it under load.
 
 | Setup | Power | Data |
 | --- | --- | --- |
@@ -46,11 +46,11 @@ With both devices off, identify the supply and signal contacts and check the har
 | --- | --- |
 | **TTL** | Two 5264-3P connectors. Each carries single-wire TTL and power for bus devices. |
 | **RS485** | XH2.54-4P with RS485 A/B and power. RS485 and TTL share the same UART pins on the control board. |
-| **CAN** | CAN 2+2 with CAN_H / CAN_L and XT30 power contacts. Use it to control the chassis from a host over CAN. Follow the physical markings and set the selector to CAN. |
+| **CAN** | CAN 2+2 with CAN_H / CAN_L and XT30 power contacts. Use it to control the chassis from a host over CAN. |
 | **UART** | Type-C connector for UART0 firmware flashing. |
 | **USB** | Native ESP32-S3 Type-C USB port for USB CDC communication and chassis control. |
 
-TTL and RS485 can serve bus devices that use different protocols. Send commands in each target's protocol, match the baud rates, and schedule communication to avoid contention on the shared UART. For example, attach Feetech SMS or HLS bus servos over TTL. For a longer cable run, connect an `RS485-TTL_Power_Bridge` over RS485 and attach the TTL devices to the bridge. Check each device's supply voltage before connecting it.
+Feetech SMS and HLS servos connected over TTL share the bus with the drive wheels. For a longer cable run, connect an `RS485-TTL_Power_Bridge` over RS485 and attach the TTL devices to the bridge. Check each device's supply voltage before connecting it.
 
 After wiring, [read status over USB](usb-cdc.md) or [read status over CAN](can.md). The internal left and right wheel IDs are 42 and 41. A CAN host queries the chassis node, which defaults to 1.
 
@@ -59,9 +59,10 @@ After wiring, [read status over USB](usb-cdc.md) or [read status over CAN](can.m
 | Resource | Configuration |
 | --- | --- |
 | Motor bus | UART1, TX4 / RX5, 1 Mbit/s. Shared by TTL and RS485. |
-| Flashing port | UART0 through Type-C UART, 1 Mbit/s. |
+| Flashing port | UART0 through Type-C UART. |
 | CAN | TX14 / RX13, 500 kbit/s. |
-| Optional OLED | 128 × 32, I²C SDA6 / SCL7, address `0x3C`. |
+| OLED | 128 × 32, I²C SDA6 / SCL7, address `0x3C`. |
+| IMU | QMI8658A six-axis accelerometer and gyroscope, I²C SDA6 / SCL7. The driver probes `0x6A` then `0x6B`. |
 | Spotlight | GPIO21, 20 kHz PWM. |
 
 To test the control board's IMU, CAN, or other peripherals, use the [standalone Arduino examples](arduino-examples.md). Have the [firmware recovery package](development.md#restore-firmware) ready before uploading a standalone example.

@@ -212,13 +212,13 @@ plugins:
                         - 结构件开发: reference/robots/lyo-d42/mechanical.md
                         - 上位机开发:
                             - 选择接口与下载 SDK: reference/robots/lyo-d42/host.md
-                            - 用摄像头遥控底盘（teleop_example）: reference/robots/lyo-d42/teleop-example.md
+                            - 上位机实时视觉控制完整案例: reference/robots/lyo-d42/teleop-example.md
                             - 运行上位机例程: reference/robots/lyo-d42/examples.md
                             - 安装和使用 Python 库: reference/robots/lyo-d42/python-libraries.md
                             - USB CDC 和 WebSocket 例程: reference/robots/lyo-d42/json-examples.md
                             - Linux SPI CAN 例程: reference/robots/lyo-d42/linux-spi-can-examples.md
                             - 让 AI 帮我写程序: reference/robots/lyo-d42/ai.md
-                            - 用 USB 读状态和试车: reference/robots/lyo-d42/usb-cdc.md
+                            - 用 USB 读状态和控制底盘: reference/robots/lyo-d42/usb-cdc.md
                             - 用 CAN 读状态和试车: reference/robots/lyo-d42/can.md
                         - 按现象排查: reference/robots/lyo-d42/faq.md
                         - 接口与扩展参考:
@@ -411,13 +411,13 @@ plugins:
                         - Mechanical Integration: reference/robots/lyo-d42/mechanical.md
                         - Host Development:
                             - Connections and SDK Downloads: reference/robots/lyo-d42/host.md
-                            - Drive with a Live Camera Feed (teleop_example): reference/robots/lyo-d42/teleop-example.md
+                            - Real-Time Visual Control from a Host Computer: reference/robots/lyo-d42/teleop-example.md
                             - Host Examples: reference/robots/lyo-d42/examples.md
                             - Python Libraries: reference/robots/lyo-d42/python-libraries.md
                             - USB CDC and WebSocket Examples: reference/robots/lyo-d42/json-examples.md
                             - Linux SPI CAN Examples: reference/robots/lyo-d42/linux-spi-can-examples.md
                             - AI-Assisted Development: reference/robots/lyo-d42/ai.md
-                            - USB CDC / UART: reference/robots/lyo-d42/usb-cdc.md
+                            - Read Status and Control the Chassis over USB: reference/robots/lyo-d42/usb-cdc.md
                             - CAN Communication: reference/robots/lyo-d42/can.md
                         - Troubleshooting: reference/robots/lyo-d42/faq.md
                         - Advanced Reference:

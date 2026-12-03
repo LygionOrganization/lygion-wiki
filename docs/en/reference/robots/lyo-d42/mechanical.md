@@ -1,6 +1,6 @@
 # Mechanical integration
 
-Use the two top 20-series aluminum rails to mount a host bracket, camera mast, or expansion plate. Start with the rail center spacing, then leave room for the top connectors, cable bends, and rear battery removal.
+Use the two top 20-series aluminum rails to mount a host bracket, camera mast, or expansion plate. Use the top-view drawing below to lay out your mounts.
 
 ## Chassis specifications
 
@@ -8,7 +8,7 @@ Use the two top 20-series aluminum rails to mount a host bracket, camera mast, o
 | --- | --- |
 | Approximate enclosure dimensions (L × W × H) | 207 × 197.6 × 86.5 mm |
 | Top mounting rails | Two 20-series aluminum extrusions, 130 mm center to center |
-| Weight without battery | Measurement pending |
+| Weight without battery | Approximately 2.65 kg |
 | Ground clearance | 10.0–10.5 mm |
 | Drive wheel diameter / track width | 69 mm / 159 mm |
 | Drive motors | Stepper motors with 3.71:1 reduction |
@@ -22,10 +22,6 @@ Use the two top 20-series aluminum rails to mount a host bracket, camera mast, o
 
 The 197.6 mm callouts in the top view refer to the housing edges. Use the drawing dimensions to lay out mounting plates. Allow extra space for the battery, plugs, and cables when defining your assembly envelope, and check fit on the chassis.
 
-## Mounting references to be added
+## Mounting fasteners
 
-| Planned reference | What it will show |
-| --- | --- |
-| Rail slot cross section and fastener drawing | How to select slot nuts, screws, and bracket thickness |
-| Connector and battery clearance drawing | Space for routing cables, changing the battery, and servicing the chassis |
-| Camera and screen bracket drawings | How to reproduce the bracket and wiring shown in [teleop_example](teleop-example.md) |
+Use M4 screws with boat nuts or T-nuts sized for M4 threads and 20-series rails. To build a frame on top of the chassis, attach additional 20-series extrusions with angle brackets.

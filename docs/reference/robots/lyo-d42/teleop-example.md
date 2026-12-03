@@ -1,4 +1,4 @@
-# 用摄像头遥控 Lyo-D42（teleop_example）
+# 上位机实时视觉控制完整案例
 
 `teleop_example` 在上位机采集 USB 摄像头画面，通过 WebRTC 传给浏览器。操作者看着实时画面，用键盘或触屏摇杆控制底盘。上位机通过 USB CDC 或 CAN 收发指令与反馈。
 

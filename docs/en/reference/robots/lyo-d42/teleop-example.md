@@ -1,4 +1,4 @@
-# Drive Lyo-D42 with a live camera feed (teleop_example)
+# Real-time visual control from a host computer: complete example
 
 `teleop_example` captures video from a USB camera on the host and streams it to a browser over WebRTC. Watch the live feed while driving with a keyboard or touch joystick. The host exchanges commands and feedback with the chassis over USB CDC or CAN.
 
