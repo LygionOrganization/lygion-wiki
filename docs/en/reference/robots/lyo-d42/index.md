@@ -19,6 +19,7 @@ Download the [full project source](assets/Lyo-D42-1.0.0-source.zip), extract it,
 | Computer or SBC with a USB port | Connect a data cable to the chassis USB port | [Read status and control the chassis in Python](usb-cdc.md) |
 | Linux host with a CAN interface | Connect a CAN adapter or onboard transceiver to the chassis | [Verify a reply and test movement](can.md) |
 | Host and USB camera for driving with video | Connect the camera to the host, then connect the host to the chassis over USB CDC or CAN | [Run teleop_example to drive from a browser with live video](teleop-example.md) |
+| Computer with Ollama and a USB camera on the chassis host | Put the model computer and teleop host on the same LAN | [Preview a decision from a camera frame, then let the local model drive](ai-control.md) |
 
 Connect directly to the chassis access point for a bench test. If you have a router, put the chassis and your phone or computer on the same LAN to reach the driving page. The two 20-series rails accept mounts for a host, cameras, sensors, or LiDAR. With the chassis battery installed, equipment rated for the full 15–21 V range can draw power from the top power contacts. If the host needs a regulated supply, size a DC–DC converter for its input voltage and peak load. To switch the chassis on and off remotely, remove the battery and connect a remotely controlled supply to the top power contacts. See [Switch the chassis on and off with an external supply](hardware.md#external-power).
 

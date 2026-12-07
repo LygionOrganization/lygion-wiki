@@ -37,6 +37,26 @@ python ai_vision.py --url http://127.0.0.1:8080 --model qwen3.5:4b --execute "Mo
 
 Use **Hard stop** in the browser to interrupt an active move. USB CDC can report `completed`. Over CAN, `ended_unconfirmed` means the drive has been disabled, but the feedback does not include the reason. Check the scene and chassis position before deciding on another move.
 
+## Preview a continuous run
+
+On the model computer, add `--roam` to repeat the decision on fresh frames. Replace the address below with the teleop host’s LAN address. This command previews decisions for up to ten minutes, including inference time.
+
+```sh
+python ai_vision.py --url http://192.168.1.248:8080 --model qwen3.5:4b --roam --minutes 10 "Explore the room. If the way ahead is unclear, wait."
+```
+
+The terminal prints `Step 1:` followed by the chosen action. Add `--show-thinking` to display intermediate model output when available. Press **Ctrl+C** in this terminal to end the run.
+
+After checking a single move, add `--execute` for a supervised run on a clear, level floor away from stairs. In roaming mode, a straight step defaults to 15 cm. Set `--step-m 0.05` for 5 cm steps. Each turn is 15°. During a move the client checks fresh frames and can interrupt the action. A short move may finish before the next inference returns. The browser’s **Hard stop** interrupts the current action. The client plans another move only after `completed`. Over CAN, `ended_unconfirmed` ends the run.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Cannot reach Ollama or find the model | On the model computer, run `ollama list` and copy the installed vision model’s full name into `--model`. The client uses `http://127.0.0.1:11434` for Ollama by default. Set `--ollama` for another model server. `--url` points to the teleop service on port 8080. |
+| Fetching a frame returns HTTP 503 | Check **Live video** on the driving page and the `camera` field from `ai_client.py … status`. Reconnect the camera and fetch a fresh frame. |
+| Motion reports `busy` or the chassis stays still | Put other open driving pages in **View only** or close them. Check whether you passed `--execute` and whether the model chose `wait`. |
+
 ## Connect your own program
 
 Import `RobotTools` from `ai_client.py` to get a frame, read status, move by distance, turn by angle, or stop. Other languages can use HTTP to fetch a JPEG, a video stream, or chassis status, and WebSocket to request motion. The host service handles the wired connection to the chassis.
