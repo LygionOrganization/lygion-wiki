@@ -213,11 +213,12 @@ plugins:
                         - 上位机开发:
                             - 选择接口与下载 SDK: reference/robots/lyo-d42/host.md
                             - 上位机实时视觉控制完整案例: reference/robots/lyo-d42/teleop-example.md
+                            - 用本地 AI 看画面、控制底盘: reference/robots/lyo-d42/ai-control.md
                             - 运行上位机例程: reference/robots/lyo-d42/examples.md
                             - 安装和使用 Python 库: reference/robots/lyo-d42/python-libraries.md
                             - USB CDC 和 WebSocket 例程: reference/robots/lyo-d42/json-examples.md
                             - Linux SPI CAN 例程: reference/robots/lyo-d42/linux-spi-can-examples.md
-                            - 让 AI 帮我写程序: reference/robots/lyo-d42/ai.md
+                            - 让 AI 帮我写程序: reference/robots/lyo-d42/ai_cn.md
                             - 用 USB 读状态和控制底盘: reference/robots/lyo-d42/usb-cdc.md
                             - 用 CAN 读状态和试车: reference/robots/lyo-d42/can.md
                         - 按现象排查: reference/robots/lyo-d42/faq.md
@@ -225,7 +226,7 @@ plugins:
                             - CAN 帧与字节表: reference/robots/lyo-d42/can-reference.md
                             - JSON 接口: reference/robots/lyo-d42/api.md
                             - 完整 JSON 功能指令: reference/robots/lyo-d42/json-reference.md
-                            - 3D 模型与 URDF: reference/robots/lyo-d42/models.md
+                            - 底盘 3D 模型与 URDF: reference/robots/lyo-d42/models.md
                             - ESP-NOW 通信: reference/robots/lyo-d42/esp-now.md
                             - Arduino 独立例程: reference/robots/lyo-d42/arduino-examples.md
                             - 固件开发: reference/robots/lyo-d42/development.md
@@ -412,6 +413,7 @@ plugins:
                         - Host Development:
                             - Connections and SDK Downloads: reference/robots/lyo-d42/host.md
                             - Real-Time Visual Control from a Host Computer: reference/robots/lyo-d42/teleop-example.md
+                            - Drive with a Local Vision Model: reference/robots/lyo-d42/ai-control.md
                             - Host Examples: reference/robots/lyo-d42/examples.md
                             - Python Libraries: reference/robots/lyo-d42/python-libraries.md
                             - USB CDC and WebSocket Examples: reference/robots/lyo-d42/json-examples.md
@@ -424,7 +426,7 @@ plugins:
                             - CAN Frame Reference: reference/robots/lyo-d42/can-reference.md
                             - JSON Interface: reference/robots/lyo-d42/api.md
                             - Complete JSON Commands: reference/robots/lyo-d42/json-reference.md
-                            - 3D Models and URDF Assets: reference/robots/lyo-d42/models.md
+                            - Chassis 3D Model and URDF: reference/robots/lyo-d42/models.md
                             - ESP-NOW Communication: reference/robots/lyo-d42/esp-now.md
                             - Standalone Arduino Examples: reference/robots/lyo-d42/arduino-examples.md
                             - Firmware Development: reference/robots/lyo-d42/development.md

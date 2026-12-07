@@ -1,4 +1,4 @@
-# 3D Models and URDF Assets
+# Chassis 3D model and URDF assets
 
 Use the complete URDF package for a robot description, or download an individual mesh for a fit check. Verify units, wheel diameter, and track after importing.
 

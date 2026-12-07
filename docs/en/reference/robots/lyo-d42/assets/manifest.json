@@ -135,8 +135,8 @@
       "sha256": "fbf02020ea36959b19c5ecb0d2c9c530cccc28a9136392dea4840c7ff3eb85a9"
     },
     "Lyo-D42-1.0.0-download-tool-windows.zip": {
-      "bytes": 18403323,
-      "sha256": "d5d4f386fea006691615c52afb971c3c07b57553a4e03a70acdc9a96dc15df5d"
+      "bytes": 17871672,
+      "sha256": "714995ddb6c2d0622fdbd1f755014999fe30ec046e05f2608b406123c88ca18a"
     },
     "Lyo-D42-1.0.0-python-sdk.zip": {
       "bytes": 25881,
@@ -147,8 +147,12 @@
       "sha256": "f2bd5337aa3aaa0641f96cb7155a24ac670560103337dcfdbec7e9d64a8d3fb1"
     },
     "Lyo-D42-1.0.0-source.zip": {
-      "bytes": 906318,
-      "sha256": "7a005bf02a1613e7354ee876aba3d46cf4053c26a233394e64fc84e0ee100cbf"
+      "bytes": 919667,
+      "sha256": "ff549669fa5cd7c2c685db2ecf3a93b08e7209d9d7d4aa6e74a01ceec0a1bdec"
+    },
+    "Lyo-D42-Download-Tool.exe": {
+      "bytes": 18034486,
+      "sha256": "dfb3cbbb9b70b64a7b235caaae587be6ff50c4d5295cebd51ad4a18747fb484f"
     }
   }
 }
