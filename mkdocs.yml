@@ -3,6 +3,8 @@ site_description: Product documentation, tutorials, reference guides, and open-s
 site_url: https://wiki.lygion.ai/
 
 exclude_docs: |
+  /reference/robots/lyo-d42/assets/Lyo-D42-0.4.0-firmware.zip
+  /en/reference/robots/lyo-d42/assets/Lyo-D42-0.4.0-firmware.zip
   /reference/robots/lyo-d42/assets/USB_02.png
   /reference/robots/lyo-d42/assets/USB_01.png
   /reference/robots/lyo-d42/assets/TOP_INTERFACES.png

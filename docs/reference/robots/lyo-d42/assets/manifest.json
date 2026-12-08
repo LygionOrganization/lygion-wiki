@@ -28,8 +28,8 @@
     },
     "firmware.bin": {
       "offset": "0x10000",
-      "bytes": 1556128,
-      "sha256": "c60a268e70b84ed424fe10fae04366b1828851f5a1e47f696545feac43414a53"
+      "bytes": 1557424,
+      "sha256": "ee4b23d09612d028043300423db1dcfc91600049f8f570c474dbd9511b3857a0"
     }
   },
   "build_inputs": {
@@ -40,9 +40,9 @@
     "include/DualSlot.h": "9039f4f8039004fab89b07d9e08a6a027f5a4950ed46a68a3843f6cd208f8e8e",
     "include/EspNowPolicy.h": "16840e7559b25c4010b006315894a25772632f49c82b99acaf8cc6a5dd8b44ca",
     "include/I2cGuard.h": "8c0fe71e5f10a19a221c9fa891f31a38ce210de997816ac9e7f7c3cd291a6935",
-    "include/IdleDisplayPolicy.h": "2537110242ecb623dcf171d7f4126cc1b1b160793fab7fb003754b85cfbabeb9",
+    "include/IdleDisplayPolicy.h": "c15b8ded3ae88aeb599c3ea706a6462c9c72b5b89bb3bd614994a7bcc32c27dc",
     "include/ImuTilt.h": "d52f56ba791aeb0fddca7a4aa9661429046392d7ac0b404ffe427e6c690085c1",
-    "include/MissionApi.h": "9b83d7c1580f6ea2293de7c8d25b29ee714181edff065e8ad4a8e157437d63c5",
+    "include/MissionApi.h": "0f05cd732c8f90cc44ed2fefc37b7b1e8d181dd485d73c4048e9b19347bb1787",
     "include/README": "dc6d9be88119a80edf773eb5a659f4470caf81ed5e95dbfd0cd3c7a9686ccd8c",
     "include/SyncCommandValidation.h": "58a0b06321821b9ceb1cb5627c063548a154606be175f4552fa2b37b996a1a73",
     "include/UsbOutput.h": "d6649e5e08935b576dd27f6d2472f38734001cbc16674c65946ff56d4d18a9e3",
@@ -115,28 +115,28 @@
     "src/FilesCtrl.h": "287f0e1701958afbcefe4958803afb8273ab4eeb34b6a2dd39b4135c9c9e738b",
     "src/jointsCtrl.cpp": "fd043ac6f8dabf72f39e36e1fc3899e2e80f38dfe4b2d204b7be5bba6fc171bc",
     "src/jointsCtrl.h": "c3c8af2bef664b559b0d97dc7d065c619664b925a26ba83f7289bba59aa9ad40",
-    "src/LyoD42.cpp": "29a0a3e48dfffaca3e89c1f066dae0d4c61b9736de9d4c07d7ddb62e49c3dae6",
-    "src/LyoD42.h": "9f0c0af646ffe3daac57a7b5a4135d6266e8520efc66cb1b46d5169d4a9d8164",
-    "src/main.cpp": "7483873f39a7ca6b302792fc279556b8252a0351c0343dfab814009741a6f9e2",
+    "src/LyoD42.cpp": "03282d4b511f6394a35d30e9b8326d5370d3ca125a59a43dcd0b1b326431eeea",
+    "src/LyoD42.h": "1009d31a81f640b0dfa6b6469053a4ea23fbdf3d0cbdb94473bd3fc3b2db02eb",
+    "src/main.cpp": "8211f0a7b9ae0dc24a53034b04272689d20f96cfede08cda7b7abce343b79d11",
     "src/MissionStorage.h": "cc619d09020b516188bedae45d391cd5eba22ed1196b2f90e9f0c0581e0e1f1b",
     "src/RGBLight.cpp": "633ef2038823886615c8d942572a89d44e9fc416a3ceff4d6ae8f3763b6b63be",
     "src/RGBLight.h": "f5cde336e75f5101de4fd900bfbf7ac12b46754d03d74558f7e521e8689b00c0",
     "src/ScreenCtrl.cpp": "c914ebe9ecabdcf5ff098a17b4d5feb96ea56226669ab7f88feb4e0f54b411c4",
     "src/ScreenCtrl.h": "d2f41d372d711c15b23f05edc7f7cd0ccccf26ca732705b0f4ec600f34c3b970",
     "src/src.ino": "5cef6c5ff273e59d1bcbf0b3352415f3bfe3a597f425614c4ad8e212825019d1",
-    "src/Web_page.h": "1d5697a9c8c6c629c264f1157bc18b8fae037038540fc6d355cf9807dd8dd706",
-    "src/Wireless.cpp": "e8e20bb24724b677c90073c5f47ea66c5476d35bae4e2e1e74915c883e49d42c",
-    "src/Wireless.h": "b489744d6dd8afcc01bb81062927793d41bde166b6b252a0fdc759d294d0357f",
+    "src/Web_page.h": "f84a064025e190d5584914702869026e2c8037fb0d7b273c735161d70762182d",
+    "src/Wireless.cpp": "e4db00ec8e4c5df49557275f7d49cb5b327dce35ebaed998ccb611aed27e6fd0",
+    "src/Wireless.h": "b5b8c831fd1bc5c74b99129583a68d01671ef06a3c997d618315b634ccfa6602",
     "tools/pio_python_path.py": "0206ae15a84479d63ea0f42dba7b4c46121c9139eebb4cbfc2e6c7c0c92f9250"
   },
   "artifacts": {
     "Lyo-D42-1.0.0-firmware.zip": {
-      "bytes": 1153982,
-      "sha256": "fbf02020ea36959b19c5ecb0d2c9c530cccc28a9136392dea4840c7ff3eb85a9"
+      "bytes": 1154905,
+      "sha256": "b5adc34b6e584ed0f2bab5ffa76a5666cd762a2d2e919a6adafb10757c34894d"
     },
     "Lyo-D42-1.0.0-download-tool-windows.zip": {
-      "bytes": 17871672,
-      "sha256": "714995ddb6c2d0622fdbd1f755014999fe30ec046e05f2608b406123c88ca18a"
+      "bytes": 17873334,
+      "sha256": "731662be5a138275529d9431d6a99a9b4c2eddbd6216ed0c9fcb8fadee698341"
     },
     "Lyo-D42-1.0.0-python-sdk.zip": {
       "bytes": 25881,
@@ -147,12 +147,12 @@
       "sha256": "f2bd5337aa3aaa0641f96cb7155a24ac670560103337dcfdbec7e9d64a8d3fb1"
     },
     "Lyo-D42-1.0.0-source.zip": {
-      "bytes": 919667,
-      "sha256": "ff549669fa5cd7c2c685db2ecf3a93b08e7209d9d7d4aa6e74a01ceec0a1bdec"
+      "bytes": 921910,
+      "sha256": "3d12980b7edffbf8c7f4b8cb364fd4cdc72eccc89f8cbd80258e2b9b0f4a373a"
     },
     "Lyo-D42-Download-Tool.exe": {
-      "bytes": 18034486,
-      "sha256": "dfb3cbbb9b70b64a7b235caaae587be6ff50c4d5295cebd51ad4a18747fb484f"
+      "bytes": 18036281,
+      "sha256": "0d624d322a0b162cf058700de8a7cb0694192e383020aca1c8138e530d50d826"
     }
   }
 }

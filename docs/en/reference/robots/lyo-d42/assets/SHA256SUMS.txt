@@ -1,7 +1,7 @@
-fbf02020ea36959b19c5ecb0d2c9c530cccc28a9136392dea4840c7ff3eb85a9  Lyo-D42-1.0.0-firmware.zip
-714995ddb6c2d0622fdbd1f755014999fe30ec046e05f2608b406123c88ca18a  Lyo-D42-1.0.0-download-tool-windows.zip
+b5adc34b6e584ed0f2bab5ffa76a5666cd762a2d2e919a6adafb10757c34894d  Lyo-D42-1.0.0-firmware.zip
+731662be5a138275529d9431d6a99a9b4c2eddbd6216ed0c9fcb8fadee698341  Lyo-D42-1.0.0-download-tool-windows.zip
 3665b8f0a64e4c8f43c36b08c317e3337fd25b121cb642b140d55ef069b02cf9  Lyo-D42-1.0.0-python-sdk.zip
 f2bd5337aa3aaa0641f96cb7155a24ac670560103337dcfdbec7e9d64a8d3fb1  Lyo-D42-1.0.0-rust-sdk.zip
-ff549669fa5cd7c2c685db2ecf3a93b08e7209d9d7d4aa6e74a01ceec0a1bdec  Lyo-D42-1.0.0-source.zip
-dfb3cbbb9b70b64a7b235caaae587be6ff50c4d5295cebd51ad4a18747fb484f  Lyo-D42-Download-Tool.exe
-759f2c6585b733a2c6fb258f3c24548501fe84eb29f15fb3591ba8e0ed5e760e  manifest.json
+3d12980b7edffbf8c7f4b8cb364fd4cdc72eccc89f8cbd80258e2b9b0f4a373a  Lyo-D42-1.0.0-source.zip
+0d624d322a0b162cf058700de8a7cb0694192e383020aca1c8138e530d50d826  Lyo-D42-Download-Tool.exe
+0a97d1ad27a4928b916bbc3a842219234d5e3680719c05b7933bf8197b8e745d  manifest.json
