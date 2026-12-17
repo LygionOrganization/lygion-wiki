@@ -2,6 +2,8 @@
 
 TTL Stepper Driver (A) controls a bipolar stepper motor over the single-wire TTL bus. A host computer or MCU sends position, speed, acceleration, and current commands while the driver handles step generation, motion profiles, feedback, and protection.
 
+[Download STEP model](<../../../../reference/bus-devices/ttl-stepper-driver-a/assets/TTL_SD_Simple Assembly.step>){ .md-button download }
+
 ![TTL Stepper Driver (A)](../../../../reference/bus-devices/ttl-stepper-driver-a/assets/ttlsd-01.png){ .img-rounded width="360" }
 
 ## Capabilities

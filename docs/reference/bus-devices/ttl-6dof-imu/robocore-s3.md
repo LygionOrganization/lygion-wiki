@@ -1,14 +1,16 @@
 # RoboCore S3 网页查看实时姿态
 
-已有 RoboCore S3 时，可用 ESP32-S3 自带的 Web App 查看外接 IMU，无需再接 USB 转 TTL 适配器。用电脑直连 TTL Adapter 的方法见 [Python 查看器](python-quickstart.md)。
+通过 RoboCore S3 的网页控制台，可以在手机或电脑上查看外接 IMU 的姿态，无需另接适配器。使用 TTL Adapter (A) 连接电脑时，请参阅 [Python 姿态查看器](python-quickstart.md)。
 
-## 从浏览器打开外接 IMU
+## 查看外接 IMU 的实时姿态
 
-1. 按 [RoboCore S3 快速开始](../robocore-s3/quickstart.md)装好天线，断电连接一块 TTL 6DOF IMU。主控动力输出跟随输入电压，给模块供电前，确认总线电压在 5–28 V DC 范围内。
-2. 连接主控热点，默认名称为 `Robot`，密码为 `12345678`。用浏览器访问 `http://192.168.4.1`。如果改过网络配置，使用当前地址。
+1. 按 [RoboCore S3 快速开始](../robocore-s3/quickstart.md)装好天线，断电连接一块 TTL 6DOF IMU。主控的总线供电电压随输入电压变化。上电前，确认电压在 5–28 V DC 范围内，且符合其他设备的供电要求。
+2. 主控上电后，连接其 Wi-Fi 热点。默认名称为 `Robot`，密码为 `12345678`。用浏览器访问 `http://192.168.4.1`。如果改过网络配置，使用当前地址。
 3. 在“总线设备”里扫描 ID，确认主控和 IMU 的波特率一致。切换到 **TTL 6DOF IMU**，填入实际 ID（出厂为 1）。另一个“板载惯性传感器”页面显示主控上的 QMI8658A。
 4. 点击“读取一次”，检查加速度、角速度及四元数。再点“开始实时显示”，固定主控，只转动外接模块，确认三维模型随模块转动。
-5. “航向归零”把当前方向设为相对航向参考。离开页面或隐藏标签页会停止实时读取。若姿态冻结，请检查反馈状态和接线，恢复后再开始读取。
+5. 点击“航向归零”，将当前方向设为航向角的零点。
+
+离开页面或隐藏标签页后，实时读取会停止。返回时请重新点击“开始实时显示”。如果模型仍不动，请检查反馈状态和接线。
 
 找不到 **TTL 6DOF IMU** 时，先确认[固件版本](../robocore-s3/firmware.md)包含[外接 IMU 页面](https://github.com/LygionOrganization/robocore_s3/blob/main/web/index.html)。
 
@@ -20,10 +22,10 @@
 {"T":751,"id":1}
 ```
 
-核对回复的 `ok`、`T` 和 `id`。`accel_raw`、`gyro_raw` 是三轴有符号计数，`quaternion_xyzw` 按 X、Y、Z、W 排列。
+检查回复中的 `ok` 是否表示成功，并核对 `T` 和 `id` 是否与请求一致。`accel_raw`、`gyro_raw` 是三轴有符号计数，`quaternion_xyzw` 按 X、Y、Z、W 排列。
 
 ## 多块 IMU
 
-如有 ID 冲突，每次只接一块，用此页的修改 ID 功能（`T=750`）分配未占用的 ID。当前固件接受 0–253，旧 ID 与新 ID 必须不同。改完重新扫描确认，再接入下一块。写入失败时先扫描，避免反复写入。
+每次只连接一块 IMU，用外接 IMU 页面的“修改 ID”功能（`T=750`）分配未占用的 ID。当前固件接受 0–253，旧 ID 与新 ID 必须不同。改完重新扫描确认，再接入下一块。写入失败时先扫描，避免反复写入。
 
-继续开发 · [用 AI 辅助开发](ai-development.md)
+[用 AI 编程工具处理 JSON 回复](ai-development.md)

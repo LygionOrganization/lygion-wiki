@@ -2,6 +2,8 @@
 
 TTL Encoder E02 通过检测径向磁铁的旋转角度输出位置和速度。
 
+[下载 STEP 模型](assets/TTL-Encoder-E02.step){ .md-button download }
+
 ## 工作原理
 
 ```text

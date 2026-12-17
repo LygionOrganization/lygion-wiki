@@ -1,54 +1,57 @@
 # TTL 6DOF IMU
 
-To see orientation on a computer, connect the 14 × 14 mm six-axis IMU through a [TTL Adapter (A)](../ttl-adapter-a/index.md). No servo or robot controller is required. Run the Python viewer and turn the module to watch the 3D model and angle plots respond.
+The TTL 6DOF IMU reports orientation as a quaternion, along with three-axis acceleration and angular rate. Connect it to the same TTL bus as Feetech HD, STS or HLS series servos to read body orientation and joint positions in one Sync Read cycle.
 
-[Open the Python viewer](python-quickstart.md){ .md-button .md-button--primary }
-[Read one frame in your project](integration.md){ .md-button }
+[View orientation in Python](python-quickstart.md){ .md-button .md-button--primary }
+[Download STEP model](../../../../reference/bus-devices/ttl-6dof-imu/assets/TTL_6DOF_IMU.step){ .md-button download="TTL_6DOF_IMU.step" }
+[Mounting and wiring](hardware.md){ .md-button }
 
-[![Simulated orientation, angle plots and quaternion in the Feetech Python viewer](../../../../reference/bus-devices/ttl-6dof-imu/assets/viewer-demo.png)](../../../../reference/bus-devices/ttl-6dof-imu/assets/viewer-demo.png)
-
-This screenshot uses simulated data from the Feetech viewer’s `--demo` mode. For live data, omit that flag and specify the port and device ID.
-
-## Choose your setup
-
-| Setup | Guide |
-| --- | --- |
-| Computer and TTL Adapter | [Read orientation, acceleration and angular rate in Python](python-quickstart.md) |
-| Add a tilt display or log data to CSV | [Read one frame in your project](integration.md) · [AI coding guide](ai-development.md) |
-| Existing RoboCore S3 | [View the external IMU in a phone or desktop browser](robocore-s3.md) |
-| Rust project | [Run four examples with Cargo](rust.md) |
-| Servos sharing the IMU bus | [Sync Read rates and register map](sync-read.md) |
+[![TTL 6DOF IMU with a three-pin connector and four mounting holes](../../../../reference/bus-devices/ttl-6dof-imu/assets/hero.webp){ width="360" }](../../../../reference/bus-devices/ttl-6dof-imu/assets/hero.webp)
 
 ## First connection
 
-Factory settings are **ID 1 and 1 Mbps**. Connect the IMU on its own first. If a servo already uses ID 1, assign an unused ID with the [FD utility](../../../tutorials/fd-tool.md) and scan again before joining the shared bus. Each device needs a unique ID and the same baud rate. Settings saved in FD persist after power-off.
+To test one IMU, use a computer, a [TTL Adapter (A)](../ttl-adapter-a/index.md), a USB data cable and the supplied 5264-3P cable. Turn off power and check the power, ground and signal pins before connecting the module.
 
-The supply is **5–28 V DC** and TTL logic is **3.3 V**. With power off, check the connector pinout and identify supply, ground and signal. A shared supply must meet every connected device’s requirements. See [Power and wiring](../../../tutorials/power-and-wiring-basics.md).
+1. [Connect one IMU](hardware.md), then apply power. [Find the adapter’s serial port](../../../tutorials/find-serial-port.md) and note its name.
+2. Start the [Python viewer](python-quickstart.md) with the factory settings of **ID 1 and 1 Mbps**. The window title should show the port and device ID.
+3. Lift one edge of the board and lay it flat again. The 3D model and the roll or pitch plot should follow the movement.
 
-## Hardware and mounting
+Yaw is relative and drifts over time. Press `z` to zero the current pose in the viewer. This six-axis IMU cannot provide an absolute compass heading.
+
+## Choose your setup
+
+| Task | Guide |
+| --- | --- |
+| Display tilt or log a single reading | [Python integration](integration.md) |
+| View an external IMU in a phone or desktop browser | [RoboCore S3 Web App](robocore-s3.md) |
+| Read orientation, angular rate and acceleration in Rust | [Rust examples](rust.md) |
+| Read servos and IMUs on the same bus | [Sync Read rates and register map](sync-read.md) |
+| Add a display or logger with an AI coding tool | [Prepare examples and verify readings](ai-development.md) |
+
+## Hardware specifications
 
 | Item | Specification |
 | --- | --- |
 | Sensor | LSM6DSV16XTR |
-| Size and weight | 14 × 14 mm, 5.2 mm high including connector, 0.7 g without cables |
-| Mounting holes | 10 × 10 mm spacing, 2 mm diameter |
+| Board dimensions | 14 × 14 mm, 5.2 mm high including the connector |
+| Bare board weight | 0.7 g |
+| Mounting holes | Four holes, 2 mm diameter, 10 × 10 mm center spacing |
+| Supply voltage | 5–28 V DC |
+| TTL logic level | 3.3 V |
 | Current draw | Less than 10 mA |
 | Module connector | SH1.0-3P |
-| Included cables | One SH1.0-3P to 5264-3P and one SH1.0-3P to AMP2.0-3P, 200 mm each |
+| [Included cables](hardware.md) | One SH1.0-3P to 5264-3P and one SH1.0-3P to AMP2.0-3P, 200 mm each |
 
 ## Configuration and output
 
 | Item | Specification |
 | --- | --- |
 | Device ID | 0–253, factory ID 1 |
+| Configuration | Settings saved with the [FD utility](../../../tutorials/fd-tool.md) persist after power-off |
 | Baud rates (bps) | 1000000 (default), 500000, 250000, 128000, 115200, 76800, 57600, 38400 |
 | Bus | Shares a bus with LYGION TTL devices and other IMUs. Supports [Sync Read](sync-read.md) with Feetech HD, STS and HLS series TTL servos |
 | Accelerometer ranges | ±2, ±4, ±8, ±16 g |
 | Gyroscope ranges | ±1000, ±2000, ±4000 °/s |
-| Data | Three-axis acceleration and angular rate, 16 bits per axis. The module supplies quaternion X, Y and Z. The SDK reconstructs W |
+| Data | Three-axis acceleration and angular rate, 16-bit raw counts per axis. The module supplies quaternion X, Y and Z. The SDK reconstructs W |
 
 See the [Feetech Rust SDK register definitions](https://github.com/ftservo/FTServo_Rust/blob/master/src/imu.rs) for range settings. Check the active range and scale factor before converting raw counts into physical units.
-
-## Choosing a reading
-
-Use roll and pitch for tilt and the gyroscope for rotation rate. Relative yaw drifts over time and cannot provide an absolute compass heading. To compare motion at two points, use different device IDs and align the modules or transform their axes in software.

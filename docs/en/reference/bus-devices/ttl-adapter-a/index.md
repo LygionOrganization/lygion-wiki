@@ -2,6 +2,8 @@
 
 TTL Adapter (A) connects a computer USB port or an MCU UART to the single-wire TTL bus used by Lygion devices and compatible Feetech TTL bus servos.
 
+[Download STEP model](../../../../reference/bus-devices/ttl-adapter-a/assets/ttl-adapter-a.step){ .md-button download }
+
 ![TTL Adapter (A)](../../../../reference/bus-devices/ttl-adapter-a/assets/ttla04.png){ .img-rounded width="360" }
 
 ## Typical Uses

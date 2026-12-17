@@ -4,6 +4,8 @@ The firmware repository is now named **[robocore_s3](https://github.com/LygionOr
 
 Robot Driver with ESP32S3 Lite is an ESP32-S3 robot controller that can run robot logic independently or serve as a real-time sub-controller for a Raspberry Pi, Jetson, PC, or other host.
 
+[Download STEP model](<../../../../reference/bus-devices/robot-driver-with-esp32s3-lite/assets/Robot Driver with ESP32S3 Lite.step>){ .md-button download }
+
 ![Robot Driver with ESP32S3 Lite](assets/product.jpg){ .img-rounded width="500" }
 
 ## What It Can Do

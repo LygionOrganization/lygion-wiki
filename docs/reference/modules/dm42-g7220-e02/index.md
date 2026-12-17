@@ -2,6 +2,8 @@
 
 DM42-G7220-E02 是一款面向机器人关节应用的同步带关节执行器。模组将 42 系列步进电机、同步带传动结构和 E02 绝对值编码器安装结构集成在同一机械单元中，适合用于机械臂、转向机构、教学平台和需要角度反馈的低速关节。
 
+[下载 STEP 模型](assets/DW42-G7220-E02.step){ .md-button download }
+
 ![DM42-G7220-E02 joint actuator](assets/hero.webp){ .img-rounded }
 
 ## 产品特点
@@ -232,7 +234,7 @@ Arduino 示例使用 ESP32 的 `Serial1` 与 TTL Adapter (A) 通信，并通过 
 
 ![DM42-G7220-E02 package contents](assets/package-contents.webp){ .img-rounded }
 
-## 资料下载
+## 模型与资料下载
 
 | 资料 | 文件 |
 | --- | --- |

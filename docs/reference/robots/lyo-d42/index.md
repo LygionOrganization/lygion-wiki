@@ -5,6 +5,8 @@
 第一次使用时，用手机连接底盘热点。打开驾驶页，在架空状态下确认两只驱动轮能低速转动并停下。[用手机测试底盘移动](quickstart.md)
 
 要编写程序控制底盘，可以把电脑或随车单板电脑作为上位机，通过 USB CDC 或 CAN 连接（任选一种有线通信方式即可），具体可参考[上位机例程](examples.md)了解如何接线和开发。
+[下载底盘模型与 URDF](assets/Lyo-D42-model-assets-1.0.0.zip){ .md-button download }
+[查看 STL 单位和使用许可](models.md)
 
 ## 让 AI 帮你排错或开发
 

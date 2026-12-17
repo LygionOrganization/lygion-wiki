@@ -2,6 +2,8 @@
 
 LinkArm-LT is a lightweight robotic arm with a built-in ESP32-S3 web application, mission scripting, synchronized teaching, and USB or wireless host interfaces.
 
+[Download 2D drawing (DXF)](../../../../reference/robots/linkarm-lt/assets/LinkArm_LT_dxf.dxf){ .md-button download }
+
 ![LinkArm-LT](../../../../reference/robots/linkarm-lt/assets/A.png){ .img-rounded }
 
 ## Main Capabilities

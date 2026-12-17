@@ -7,6 +7,8 @@
 
 Robot Driver with ESP32S3 Lite 是一款面向机器人项目的 ESP32-S3 控制板。它既可以独立运行机器人控制逻辑，也可以作为 Raspberry Pi、Jetson 或 PC 的下位机，负责执行舵机控制、动作脚本和高频设备通信。
 
+[下载 STEP 模型](<assets/Robot Driver with ESP32S3 Lite.step>){ .md-button download }
+
 ![Robot Driver with ESP32S3 Lite](assets/product-in-use.png){ .img-rounded width="720" }
 
 ## 你可以用它做什么

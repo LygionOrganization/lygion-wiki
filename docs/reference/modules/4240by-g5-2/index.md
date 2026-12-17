@@ -2,6 +2,8 @@
 
 4240BY-G5.2 是一款带减速机构的 42 系列双极步进电机，适用于机器人底盘、关节、转台、滑台和其它需要低速大扭矩输出的机构。电机本体不包含独立控制器，通常需要配合外部步进电机驱动器使用。
 
+[下载 STEP 模型](assets/4240BY-G5.2.step){ .md-button download }
+
 ![4240BY-G5.2 stepper motor](assets/hero.webp){ .img-rounded }
 
 ## 产品特点
@@ -71,7 +73,7 @@ TTL Stepper Driver (A)
 
 ![4240BY-G5.2 package contents](assets/package-contents.webp){ .img-rounded }
 
-## 资料下载
+## 模型与资料下载
 
 | 资料 | 文件 |
 | --- | --- |

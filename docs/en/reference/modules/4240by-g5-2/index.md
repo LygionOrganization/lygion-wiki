@@ -2,6 +2,8 @@
 
 4240BY-G5.2 is a geared 42 mm bipolar stepper motor for robot mechanisms that need controlled rotary motion at relatively low speed. It can be used in mobile bases, small joints, turntables, linear stages, and belt or gear transmissions.
 
+[Download STEP model](../../../../reference/modules/4240by-g5-2/assets/4240BY-G5.2.step){ .md-button download }
+
 ![4240BY-G5.2 stepper motor](../../../../reference/modules/4240by-g5-2/assets/hero.webp){ .img-rounded }
 
 ## Highlights
@@ -69,7 +71,7 @@ TTL Stepper Driver (A)
 
 ![4240BY-G5.2 package contents](../../../../reference/modules/4240by-g5-2/assets/package-contents.webp){ .img-rounded }
 
-## Downloads
+## Models and downloads
 
 | Resource | File |
 | --- | --- |
@@ -81,4 +83,3 @@ TTL Stepper Driver (A)
 
 - [TTL Stepper Driver (A)](../../bus-devices/ttl-stepper-driver-a/index.md)
 - [TTL Stepper Driver (A): Hardware Wiring](../../bus-devices/ttl-stepper-driver-a/hardware-wiring.md)
-- [Downloads](../../../downloads/index.md)

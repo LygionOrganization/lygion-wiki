@@ -2,6 +2,9 @@
 
 DW69 is a 69 mm drive wheel assembly for small mobile robot bases, teaching platforms, and experimental chassis. The page below explains how to configure the wheel motor with TTL Stepper Driver (A), run a safe first test, and use the Python or ESP32 Arduino examples.
 
+[Download SP01 STEP model](<../../../../reference/modules/dw69/assets/DW69 [SP01].step>){ .md-button download }
+[Download SP02/SP03 STEP model](<../../../../reference/modules/dw69/assets/DW69 [SP02][SP03].step>){ .md-button download }
+
 ![DW69 drive wheel and driver wiring](../../../../reference/modules/dw69/assets/dw69-wiring.webp){ .img-rounded }
 
 ## Highlights
@@ -140,7 +143,7 @@ Before uploading it:
 | Wheel vibrates or only makes noise | Speed or acceleration too high, current too low, or load too heavy | Lower speed, use non-zero acceleration, and check load |
 | Direction is reversed | Motor phase order or installation direction differs from your coordinate system | Negate the speed value in software |
 
-## Downloads
+## Models and downloads
 
 | Resource | File |
 | --- | --- |

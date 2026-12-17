@@ -28,4 +28,4 @@ TTL Adapter (A) combines USB, an MCU UART, a single-wire TTL bus connection, and
 
 ## CAD Model
 
-[Download TTL Adapter (A) STEP model](../../../../reference/bus-devices/ttl-adapter-a/assets/ttl-adapter-a.step)
+[Download STEP model](../../../../reference/bus-devices/ttl-adapter-a/assets/ttl-adapter-a.step){ .md-button download }

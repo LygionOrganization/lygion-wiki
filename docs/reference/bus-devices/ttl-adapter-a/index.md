@@ -4,6 +4,8 @@
 
 TTL Adapter (A) 是一款用于机器人和嵌入式系统的 TTL 总线通信适配器。它可以把电脑 USB 接口或 MCU UART 接口转换为单线 TTL 总线，用于控制 Lygion TTL 总线设备和兼容的飞特 TTL 总线舵机。
 
+[下载 STEP 模型](assets/ttl-adapter-a.step){ .md-button download }
+
 ![TTL Adapter (A)](assets/ttla04.png){ .img-rounded width="360" }
 
 ## 适合做什么

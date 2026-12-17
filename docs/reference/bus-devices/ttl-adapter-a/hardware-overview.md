@@ -28,4 +28,4 @@ TTL Adapter (A) 集成 USB、UART、单线 TTL 总线和外部供电接口。
 
 ## STEP 模型
 
-[TTL Adapter (A) STEP](assets/ttl-adapter-a.step)
+[下载 STEP 模型](assets/ttl-adapter-a.step){ .md-button download }

@@ -2,6 +2,8 @@
 
 TTL Stepper Driver (A) 需要同时连接 TTL 总线、电源和步进电机。正式上电前应仔细检查接线。
 
+[下载 STEP 模型](<assets/TTL_SD_Simple Assembly.step>){ .md-button download }
+
 ## 典型连接
 
 ```text

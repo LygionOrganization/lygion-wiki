@@ -2,6 +2,8 @@
 
 The driver requires a TTL bus connection, external power, and a bipolar stepper motor. Inspect every connection before applying power.
 
+[Download STEP model](<../../../../reference/bus-devices/ttl-stepper-driver-a/assets/TTL_SD_Simple Assembly.step>){ .md-button download }
+
 ```text
 PC / Raspberry Pi / Jetson / Mac
         | USB

@@ -2,6 +2,8 @@
 
 The 3M 72T Timing Pulley is a 72-tooth pulley for 3M-pitch timing belts. It is designed for robot joints, turntables, belt reductions, and output shafts where synchronized belt transmission is needed.
 
+[Download STEP model](../../../../reference/modules/pulley-3m-72t/assets/SP3M72-E02.step){ .md-button download }
+
 ## Highlights
 
 - 3M timing belt profile.
@@ -41,7 +43,7 @@ When installing the encoder:
 - Secure the encoder PCB so it cannot move during operation.
 - Use a unique encoder ID on the TTL bus.
 
-## Downloads
+## Models and downloads
 
 | Resource | File |
 | --- | --- |
@@ -53,4 +55,3 @@ When installing the encoder:
 
 - [TTL Encoder E02](../../bus-devices/ttl-encoder-e02/index.md)
 - [TTL Encoder E02: Hardware Installation](../../bus-devices/ttl-encoder-e02/hardware-installation.md)
-- [Downloads](../../../downloads/index.md)

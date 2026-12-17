@@ -4,6 +4,7 @@ SW69-TTL 是一款面向移动机器人底盘的 TTL 总线舵轮模组。模组
 
 [淘宝购买链接](https://item.taobao.com/item.htm?id=1051141186021&mi_id=0000dIrkVbbYH22Cl2TVu33q1OgcmB6RYAyll_lmfsgMUws&spm=a21xtw.29178619.0.0&xxc=shop){ target="_blank" .md-button }
 [快速上手](quickstart.md){ .md-button .md-button--primary }
+[下载 STEP 模型](assets/SW69-TTL_STEP.step){ .md-button download }
 
 ![SW69-TTL package](assets/package.webp){ .img-rounded }
 
@@ -80,7 +81,7 @@ SW69-TTL 需要外部直流电源为电机和驱动器供电。推荐使用 5S �
 
 PDF 与 DXF 图纸中的安装孔数量已修正为 `10 × M6`。结构设计时可结合下方 STEP 模型确认安装位置。
 
-## 资料下载
+## 模型与资料下载
 
 | 资料 | 文件 |
 | --- | --- |

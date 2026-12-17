@@ -1,6 +1,6 @@
 # 下载中心
 
-本页集中放置 Lygion Wiki 中常用的软件、SDK、模型和资料链接。选择对应产品即可下载图片、CAD 模型和示例程序。
+各产品首页均可直接下载该产品已提供的模型或图纸。也可在下表按型号查找 CAD 文件、SDK 和调试软件。
 
 ## SDK 与软件
 
@@ -16,8 +16,10 @@
 | 产品 | CAD / 模型 |
 | --- | --- |
 | TTL Adapter (A) | [ttl-adapter-a.step](../reference/bus-devices/ttl-adapter-a/assets/ttl-adapter-a.step) |
+| TTL 6DOF IMU | [TTL_6DOF_IMU.step](../reference/bus-devices/ttl-6dof-imu/assets/TTL_6DOF_IMU.step) |
 | TTL Encoder E02 | [TTL-Encoder-E02.step](../reference/bus-devices/ttl-encoder-e02/assets/TTL-Encoder-E02.step) |
 | TTL Stepper Driver (A) | [TTL Stepper Driver STEP](../reference/bus-devices/ttl-stepper-driver-a/assets/TTL_SD_Simple%20Assembly.step) |
+| RoboCore S3 | [RoboCore_S3.step](../reference/bus-devices/robocore-s3/assets/RoboCore_S3.step) |
 | Robot Driver with ESP32S3 Lite | [Robot Driver with ESP32S3 Lite.step](<../reference/bus-devices/robot-driver-with-esp32s3-lite/assets/Robot Driver with ESP32S3 Lite.step>) |
 | SC-0090-C043 总线舵机 | [SC-0090-C043.step](../reference/bus-devices/bus-servos/assets/SC-0090-C043.step) |
 | SC-0090-C049 总线舵机 | [SC-0090-C049.step](../reference/bus-devices/bus-servos/assets/SC-0090-C049.step) |
@@ -47,6 +49,7 @@
 | OpenLygion 4WD AL | [OpenLygion 4WD AL.step](<../reference/open-lygion/assets/OpenLygion 4WD AL.step>) |
 | OpenLygion 4WD SheetMetal | [OpenLygion 4WD SheetMetal.step](<../reference/open-lygion/assets/OpenLygion 4WD SheetMetal.step>) |
 | OpenLygion Balance | [OpenLygion Balance.step](<../reference/open-lygion/assets/OpenLygion Balance.step>) |
+| LeRobot Leader Lite | [LeRobot_Leader_Lite.zip](../reference/open-lygion/assets/LeRobot_Leader_Lite.zip) |
 
 ## 常用入口
 

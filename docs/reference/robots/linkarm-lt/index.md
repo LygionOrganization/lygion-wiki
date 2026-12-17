@@ -4,6 +4,8 @@
 
 LinkArm-LT 是一款可通过浏览器直接控制、支持动作脚本与多种上位机通信方式的轻量机械臂。控制器基于 ESP32-S3，内置 Web 应用，无需安装专用 App 即可完成基础控制、Wi-Fi 配置、动作编排和 JSON 指令调试。
 
+[下载二维图纸（DXF）](assets/LinkArm_LT_dxf.dxf){ .md-button download }
+
 ![LinkArm-LT 产品主图](assets/A.png){ .img-rounded }
 
 ## 核心能力

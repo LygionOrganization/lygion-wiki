@@ -2,6 +2,8 @@
 
 TTL Encoder E02 is a 12-bit absolute magnetic angle encoder that reports shaft position and speed over the single-wire TTL bus.
 
+[Download STEP model](../../../../reference/bus-devices/ttl-encoder-e02/assets/TTL-Encoder-E02.step){ .md-button download }
+
 ![TTL Encoder E02](../../../../reference/bus-devices/ttl-encoder-e02/assets/ttle02-01.png){ .img-rounded width="360" }
 
 ## Typical Applications

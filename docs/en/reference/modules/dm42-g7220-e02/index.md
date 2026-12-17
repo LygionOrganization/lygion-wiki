@@ -2,6 +2,8 @@
 
 DM42-G7220-E02 is a belt-driven stepper joint actuator with output-side E02 encoder feedback. It is intended for small robot arms, steering joints, teaching platforms, and low-speed programmable rotary joints.
 
+[Download STEP model](../../../../reference/modules/dm42-g7220-e02/assets/DW42-G7220-E02.step){ .md-button download }
+
 ![DM42-G7220-E02 joint actuator](../../../../reference/modules/dm42-g7220-e02/assets/hero.webp){ .img-rounded }
 
 ## Highlights
@@ -149,7 +151,7 @@ Before uploading it:
 
 ![DM42-G7220-E02 package contents](../../../../reference/modules/dm42-g7220-e02/assets/package-contents.webp){ .img-rounded }
 
-## Downloads
+## Models and downloads
 
 | Resource | File |
 | --- | --- |

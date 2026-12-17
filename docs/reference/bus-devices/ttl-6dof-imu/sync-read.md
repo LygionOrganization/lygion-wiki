@@ -1,32 +1,36 @@
 # 同步读与寄存器
 
-## 一条指令读取两类设备
+## 同一轮读取机身姿态和关节位置
 
-飞特的 [Python](https://github.com/ftservo/FTServo_Python/blob/main/imu/sync_read.py) · [Rust](https://github.com/ftservo/FTServo_Rust/blob/master/examples/imu/sync_read.rs) 例程用一条同步读指令（`0x82`），要求每个 ID 从地址 **56** 返回 **15 字节**。各设备依次应答，程序按 ID 解析数据。
+飞特 HD、STS、HLS 系列 TTL 舵机支持与本模块同步读。例如，[Microduck](https://github.com/pollen-robotics/microduck) 可通过一条总线读取 IMU 的姿态和 HD1910 舵机的关节位置。
 
-1. 先验证单块 IMU，出厂 ID 为 1。舵机与 IMU 的 ID 必须互不重复，波特率相同。
-2. Python 在 `imu/sync_read.py` 中设置串口、`IMU_ID = 1` 和 `SERVO_IDS = (10, 11)`，改成实际 ID 后执行 `python imu/sync_read.py`。只有一台舵机时写成 `(10,)`。
-3. Rust 在项目根目录运行 `cargo run --example imu-sync_read -- COM7 1 10 11`。第一个 ID 对应 IMU，其余是 HLS 舵机。
-4. 检查同一轮里每个 ID 都有有效回复。IMU 行包含四元数、角速度，舵机行包含位置等反馈。**加速度从地址 71 开始，需另读**。使用 `read_acc` 例程即可。
+先按[接线说明](hardware.md)为各设备设置不同的 ID，并统一波特率。以下示例使用 IMU 1 和 HLS 舵机 10、11。请选择一种语言，按实际串口和设备 ID 修改示例。
+
+| 开发环境 | 运行方法 |
+| --- | --- |
+| [Python](https://github.com/ftservo/FTServo_Python/blob/main/imu/sync_read.py) | 在 `imu/sync_read.py` 中设置串口、`IMU_ID = 1` 和 `SERVO_IDS = (10, 11)`，再运行 `python imu/sync_read.py`。只有一台舵机时，元组写作 `(10,)` |
+| [Rust](https://github.com/ftservo/FTServo_Rust/blob/master/examples/imu/sync_read.rs) | 在仓库根目录运行 `cargo run --example imu-sync_read -- COM7 1 10 11`。串口后的第一个 ID 对应 IMU，其余 ID 对应舵机 |
+
+检查每轮输出。IMU 应返回四元数和角速度，舵机应返回位置等反馈。两个例程都按 HLS 寄存器表解析舵机数据。使用 HD1910 等其他型号时，请按对应型号的寄存器表解析。
+
+同步读指令（`0x82`）要求每个设备从地址 **56** 开始返回 **15 字节**，各设备依次应答。这个地址段只覆盖 56–70。**加速度从地址 71 开始**，请用 `read_acc` 例程单独读取。
 
 ## 同步读频率
 
-默认波特率为 **1 Mbps**。下表按同一轮请求中的设备总数列出实测频率，通信测试中丢包率低于 **0.03%**。
+下表列出默认波特率 **1 Mbps** 下的同步读频率。设备数包括本轮请求中的全部 IMU 和舵机。通信测试中，丢包率低于 **0.03%**。
 
 | 总线设备数 | 同步读频率 |
 | --- | ---: |
-| 5 台及以内 | 1190 Hz |
-| 10 台 | 641 Hz |
-| 15 台 | 437.6 Hz |
-| 20 台 | 332.2 Hz |
+| 5 台及以内 | 1100 Hz |
+| 10 台 | 600 Hz |
+| 15 台 | 420 Hz |
+| 20 台 | 320 Hz |
 
-这里统计的是主控每秒完成的同步读轮数。飞特例程为了方便观察输出，将循环设为 50 Hz。每一轮读取的寄存器值可能与上一轮相同。
+同步读频率表示主控每秒完成的总线读取轮数。它与传感器的采样频率、程序的显示频率不同。飞特例程将轮询频率设为 50 Hz，连续两轮可能读到相同的值。
 
-## 舵机和多块 IMU 共线
+## 多块 IMU 共用一条总线
 
-飞特 HD、STS、HLS 系列 TTL 舵机均支持与本模块同步读。使用 HD1910 的 [Microduck](https://github.com/pollen-robotics/microduck) 可在同一轮读取机身姿态和关节位置。上面两个例程按 HLS 寄存器解析舵机反馈，其他型号请按各自的反馈表解析。
-
-两个例程都只识别一个 IMU ID。增加第二块时，用 ID 集合区分传感器与舵机，对每块 IMU 单独解码。直接把第二块的 ID 加到舵机列表会误读数据。
+两个例程默认只识别一个 IMU ID。接入多块 IMU 时，请在程序中单独保存所有 IMU 的 ID，并按 ID 分别解析回复。将第二块 IMU 的 ID 填入舵机列表会导致程序把姿态数据误当作舵机反馈。
 
 ## IMU 反馈地址
 
@@ -42,7 +46,7 @@ SDK 以 `sqrt(max(0, 1 - x² - y² - z²))` 还原非负的 W。角速度和加�
 
 ## 量程设置
 
-[飞特 Rust SDK](https://github.com/ftservo/FTServo_Rust/blob/master/src/imu.rs) 定义的量程档位如下。参数可通过 [FD 软件](../../../tutorials/fd-tool.md) 设置，掉电保存。
+[飞特 Rust SDK](https://github.com/ftservo/FTServo_Rust/blob/master/src/imu.rs) 定义的量程档位如下。参数可通过 [FD 调试软件](../../../tutorials/fd-tool.md) 设置，掉电保存。
 
 | 寄存器地址 | 参数 | 档位值与量程 |
 | --- | --- | --- |
@@ -51,4 +55,4 @@ SDK 以 `sqrt(max(0, 1 - x² - y² - z²))` 还原非负的 W。角速度和加�
 
 其他常用地址包括型号（3–4）、ID（5）、波特率（6）和写入锁（55）。
 
-继续开发 · [用 AI 辅助开发](ai-development.md)
+[查看 Microduck 同步读日志的开发示例](ai-development.md)

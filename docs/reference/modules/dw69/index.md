@@ -2,6 +2,9 @@
 
 DW69 是一款用于移动机器人底盘的 69 mm 级驱动轮组件，适合教学机器人、实验底盘、小型移动平台和自定义轮式机构。页面提供的 PDF、DXF 和 STEP 文件可用于结构设计、装配检查和加工参考。
 
+[下载 SP01 STEP 模型](<assets/DW69 [SP01].step>){ .md-button download }
+[下载 SP02/SP03 STEP 模型](<assets/DW69 [SP02][SP03].step>){ .md-button download }
+
 ![DW69 drive wheel and driver wiring](assets/dw69-wiring.webp){ .img-rounded }
 
 ## 产品特点
@@ -174,7 +177,7 @@ Arduino 示例使用 ESP32 的 `Serial1` 与 TTL Adapter (A) 通信，并通过 
 | 车轮抖动或只响不转 | 速度过高、加速度过高、电流不足或负载过大 | 降低速度，使用非 0 加速度，适当提高电流并检查负载 |
 | 旋转方向与预期相反 | 电机相序或安装方向与项目定义不同 | 在程序中取反速度值，或调整项目中的方向定义 |
 
-## 资料下载
+## 模型与资料下载
 
 | 资料 | 文件 |
 | --- | --- |

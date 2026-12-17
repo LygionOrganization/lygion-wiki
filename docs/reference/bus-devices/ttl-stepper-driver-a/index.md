@@ -4,6 +4,8 @@
 
 TTL Stepper Driver (A) 是一款基于单线 TTL 总线通信的双极步进电机驱动板。它可以让普通两相步进电机像总线舵机一样被控制：上位机或 MCU 只需要发送位置、速度、电流等指令，驱动板完成底层步进驱动、加减速、反馈和保护逻辑。
 
+[下载 STEP 模型](<assets/TTL_SD_Simple Assembly.step>){ .md-button download }
+
 ![TTL Stepper Driver (A)](assets/ttlsd-01.png){ .img-rounded width="360" }
 
 ## 主要功能

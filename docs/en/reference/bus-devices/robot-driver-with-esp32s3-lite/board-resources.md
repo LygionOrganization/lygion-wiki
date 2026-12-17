@@ -2,6 +2,8 @@
 
 The controller combines an ESP32-S3-N8R8, robot bus interfaces, network control, and common onboard user-interface devices.
 
+[Download STEP model](<../../../../reference/bus-devices/robot-driver-with-esp32s3-lite/assets/Robot Driver with ESP32S3 Lite.step>){ .md-button download }
+
 ## Functional Resources
 
 | Resource | Purpose |

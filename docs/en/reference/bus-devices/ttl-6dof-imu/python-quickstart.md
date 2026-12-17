@@ -13,11 +13,17 @@ python imu/slfp_viewer.py --demo
 
 The `[DEMO]` title identifies simulated data. Look for the 3D model on the left and angle plots and quaternion on the right. Close this window before connecting hardware. The terminal-only scripts below require just `pyserial`.
 
+[![Simulated orientation, angle plots and quaternion in the Feetech Python viewer](../../../../reference/bus-devices/ttl-6dof-imu/assets/viewer-demo.png)](../../../../reference/bus-devices/ttl-6dof-imu/assets/viewer-demo.png)
+
 ## 2. Connect the TTL Adapter
 
-1. With power off, connect the IMU to the [TTL bus side of TTL Adapter (A)](../ttl-adapter-a/power-and-wiring.md) and use a USB data cable to the computer. Use the included SH1.0-3P to 5264-3P cable. Start with one IMU and choose a supply within both the adapter and IMU ratings.
+[![Connector markings on the front and X, Y and Z axes on the back](../../../../reference/bus-devices/ttl-6dof-imu/assets/board.webp){ width="520" loading="lazy" }](../../../../reference/bus-devices/ttl-6dof-imu/assets/board.webp)
+
+Check the markings next to the connector in the left photo. The `−` pin is ground, `+` is supply voltage and `S` is the TTL signal. The right photo shows the X, Y and Z axes on the back.
+
+1. With power off, connect the IMU to the [TTL bus side of TTL Adapter (A)](../ttl-adapter-a/power-and-wiring.md) and use a USB data cable to the computer. Use the included SH1.0-3P to 5264-3P cable. Start with one IMU. If using external power, check both the adapter input (5–25.2 V DC) and the IMU supply range (5–28 V DC).
 2. [Find the port](../../../tutorials/find-serial-port.md), baud rate and ID. If needed, scan with the [FD utility](../../../tutorials/fd-tool.md). Close other applications using the port.
-3. Run this from the same folder. Replace `COM7` with your port, such as `/dev/ttyUSB0` on Linux, and use the factory ID 1 or substitute the configured ID.
+3. Run this from the same folder. Replace `COM7` with your port, such as `/dev/ttyUSB0` on Linux, and set `--id` and `--baud` to match the module.
 
 ```bash
 python imu/slfp_viewer.py --port COM7 --id 1 --baud 1000000

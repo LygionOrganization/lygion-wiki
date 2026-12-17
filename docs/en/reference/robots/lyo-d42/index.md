@@ -5,6 +5,8 @@
 For your first test, connect your phone to the chassis access point. Raise the drive wheels, open the driving page, and check that both wheels turn slowly and stop. [Test chassis movement with your phone](quickstart.md)
 
 To write your own control program, use a computer or onboard SBC as the host. Connect over USB CDC or CAN and start with the [host examples](examples.md).
+[Download chassis model and URDF](assets/Lyo-D42-model-assets-1.0.0.zip){ .md-button download }
+[STL units and license](models.md)
 
 ## Get help with troubleshooting or development
 

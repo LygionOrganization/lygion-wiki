@@ -107,12 +107,13 @@ plugins:
                     - reference/bus-devices/index.md
                     - TTL Adapter (A):
                         - reference/bus-devices/ttl-adapter-a/index.md
-                        - 硬件概览: reference/bus-devices/ttl-adapter-a/hardware-overview.md
+                        - 硬件概览与模型下载: reference/bus-devices/ttl-adapter-a/hardware-overview.md
                         - 供电与接线: reference/bus-devices/ttl-adapter-a/power-and-wiring.md
                         - 驱动与串口: reference/bus-devices/ttl-adapter-a/drivers-and-ports.md
                         - SDK 与工具: reference/bus-devices/ttl-adapter-a/sdk-and-tools.md
                     - TTL 6DOF IMU:
                         - reference/bus-devices/ttl-6dof-imu/index.md
+                        - 安装接线与模型下载: reference/bus-devices/ttl-6dof-imu/hardware.md
                         - Python 姿态查看器: reference/bus-devices/ttl-6dof-imu/python-quickstart.md
                         - 接入 Python 项目: reference/bus-devices/ttl-6dof-imu/integration.md
                         - 用 AI 辅助开发: reference/bus-devices/ttl-6dof-imu/ai-development.md
@@ -121,14 +122,14 @@ plugins:
                         - 同步读与寄存器: reference/bus-devices/ttl-6dof-imu/sync-read.md
                     - TTL Encoder E02:
                         - reference/bus-devices/ttl-encoder-e02/index.md
-                        - 硬件安装: reference/bus-devices/ttl-encoder-e02/hardware-installation.md
+                        - 硬件安装与模型下载: reference/bus-devices/ttl-encoder-e02/hardware-installation.md
                         - Python 读取: reference/bus-devices/ttl-encoder-e02/python-quickstart.md
                         - C++ / Arduino: reference/bus-devices/ttl-encoder-e02/cpp-arduino.md
                         - 校准与多圈: reference/bus-devices/ttl-encoder-e02/calibration-and-multiturn.md
                         - FAQ: reference/bus-devices/ttl-encoder-e02/faq.md
                     - TTL Stepper Driver (A):
                         - reference/bus-devices/ttl-stepper-driver-a/index.md
-                        - 硬件接线: reference/bus-devices/ttl-stepper-driver-a/hardware-wiring.md
+                        - 硬件接线与模型下载: reference/bus-devices/ttl-stepper-driver-a/hardware-wiring.md
                         - 运行模式: reference/bus-devices/ttl-stepper-driver-a/operating-modes.md
                         - 参数说明: reference/bus-devices/ttl-stepper-driver-a/parameters.md
                         - 内存表与相位计算: reference/bus-devices/ttl-stepper-driver-a/memory-map.md
@@ -148,7 +149,7 @@ plugins:
                     - RoboCore S3:
                         - reference/bus-devices/robocore-s3/index.md
                         - 快速开始: reference/bus-devices/robocore-s3/quickstart.md
-                        - 供电、接口与板载资源: reference/bus-devices/robocore-s3/hardware.md
+                        - 供电、接口与模型下载: reference/bus-devices/robocore-s3/hardware.md
                         - 网页控制台: reference/bus-devices/robocore-s3/web-console.md
                         - 总线设备控制: reference/bus-devices/robocore-s3/devices.md
                         - JSON 接口: reference/bus-devices/robocore-s3/json-api.md
@@ -186,7 +187,7 @@ plugins:
                         - 动作脚本与任务文件: reference/bus-devices/robot-driver-with-esp32s3-lite/action-scripting.md
                         - JSON 指令参考: reference/bus-devices/robot-driver-with-esp32s3-lite/json-command-interaction.md
                         - 上位机通信: reference/bus-devices/robot-driver-with-esp32s3-lite/host-communication.md
-                        - 硬件资源与接线: reference/bus-devices/robot-driver-with-esp32s3-lite/board-resources.md
+                        - 硬件资源、接线与模型下载: reference/bus-devices/robot-driver-with-esp32s3-lite/board-resources.md
                         - UART 透传与 S.BUS: reference/bus-devices/robot-driver-with-esp32s3-lite/uart-sbus.md
                         - 固件恢复: reference/bus-devices/robot-driver-with-esp32s3-lite/firmware-flash-and-reset.md
                         - PlatformIO 二次开发: reference/bus-devices/robot-driver-with-esp32s3-lite/advanced-development.md
@@ -315,12 +316,13 @@ plugins:
                     - reference/bus-devices/index.md
                     - TTL Adapter (A):
                         - reference/bus-devices/ttl-adapter-a/index.md
-                        - Hardware Overview: reference/bus-devices/ttl-adapter-a/hardware-overview.md
+                        - Hardware and STEP Model: reference/bus-devices/ttl-adapter-a/hardware-overview.md
                         - Power and Wiring: reference/bus-devices/ttl-adapter-a/power-and-wiring.md
                         - Drivers and Serial Ports: reference/bus-devices/ttl-adapter-a/drivers-and-ports.md
                         - SDKs and Tools: reference/bus-devices/ttl-adapter-a/sdk-and-tools.md
                     - TTL 6DOF IMU:
                         - reference/bus-devices/ttl-6dof-imu/index.md
+                        - Mounting, Wiring and STEP Model: reference/bus-devices/ttl-6dof-imu/hardware.md
                         - Python viewer: reference/bus-devices/ttl-6dof-imu/python-quickstart.md
                         - Python integration: reference/bus-devices/ttl-6dof-imu/integration.md
                         - AI coding guide: reference/bus-devices/ttl-6dof-imu/ai-development.md
@@ -329,14 +331,14 @@ plugins:
                         - Sync Read and registers: reference/bus-devices/ttl-6dof-imu/sync-read.md
                     - TTL Encoder E02:
                         - reference/bus-devices/ttl-encoder-e02/index.md
-                        - Hardware Installation: reference/bus-devices/ttl-encoder-e02/hardware-installation.md
+                        - Installation and STEP Model: reference/bus-devices/ttl-encoder-e02/hardware-installation.md
                         - Python: reference/bus-devices/ttl-encoder-e02/python-quickstart.md
                         - C++ / Arduino: reference/bus-devices/ttl-encoder-e02/cpp-arduino.md
                         - Calibration and Multi-Turn: reference/bus-devices/ttl-encoder-e02/calibration-and-multiturn.md
                         - FAQ: reference/bus-devices/ttl-encoder-e02/faq.md
                     - TTL Stepper Driver (A):
                         - reference/bus-devices/ttl-stepper-driver-a/index.md
-                        - Hardware Wiring: reference/bus-devices/ttl-stepper-driver-a/hardware-wiring.md
+                        - Wiring and STEP Model: reference/bus-devices/ttl-stepper-driver-a/hardware-wiring.md
                         - Operating Modes: reference/bus-devices/ttl-stepper-driver-a/operating-modes.md
                         - Motion and Current Parameters: reference/bus-devices/ttl-stepper-driver-a/parameters.md
                         - Memory Map and Phase Calculator: reference/bus-devices/ttl-stepper-driver-a/memory-map.md
@@ -365,7 +367,7 @@ plugins:
                     - RoboCore S3:
                         - reference/bus-devices/robocore-s3/index.md
                         - Quick Start: reference/bus-devices/robocore-s3/quickstart.md
-                        - Power and Board Resources: reference/bus-devices/robocore-s3/hardware.md
+                        - Power, Interfaces and STEP Model: reference/bus-devices/robocore-s3/hardware.md
                         - Web Console: reference/bus-devices/robocore-s3/web-console.md
                         - Bus Devices: reference/bus-devices/robocore-s3/devices.md
                         - JSON Interface: reference/bus-devices/robocore-s3/json-api.md
@@ -403,7 +405,7 @@ plugins:
                         - Action Scripting: reference/bus-devices/robot-driver-with-esp32s3-lite/action-scripting.md
                         - JSON Command Interface: reference/bus-devices/robot-driver-with-esp32s3-lite/json-command-interaction.md
                         - Host Communication: reference/bus-devices/robot-driver-with-esp32s3-lite/host-communication.md
-                        - Board Resources and Wiring: reference/bus-devices/robot-driver-with-esp32s3-lite/board-resources.md
+                        - Board, Wiring and STEP Model: reference/bus-devices/robot-driver-with-esp32s3-lite/board-resources.md
                         - UART Passthrough and S.BUS: reference/bus-devices/robot-driver-with-esp32s3-lite/uart-sbus.md
                         - Firmware Flashing and Reset: reference/bus-devices/robot-driver-with-esp32s3-lite/firmware-flash-and-reset.md
                         - Advanced Firmware Development: reference/bus-devices/robot-driver-with-esp32s3-lite/advanced-development.md

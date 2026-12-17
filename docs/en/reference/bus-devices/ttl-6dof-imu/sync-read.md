@@ -4,10 +4,12 @@
 
 The Feetech [Python](https://github.com/ftservo/FTServo_Python/blob/main/imu/sync_read.py) · [Rust](https://github.com/ftservo/FTServo_Rust/blob/master/examples/imu/sync_read.rs) examples send a single Sync Read request (`0x82`) for **15 bytes per ID starting at address 56**. Devices reply in sequence. Decode each response by ID.
 
-1. Verify the IMU on its own. The factory IMU ID is 1. Give every device a different ID and use one baud rate throughout.
-2. In Python, edit the port, `IMU_ID = 1` and `SERVO_IDS = (10, 11)` in `imu/sync_read.py` to match your devices. For one servo use `(10,)`. Run `python imu/sync_read.py`.
-3. For Rust, run `cargo run --example imu-sync_read -- COM7 1 10 11` from the repository root. The first ID identifies the IMU and the rest identify HLS servos.
-4. Check for a valid reply from each ID in the same round. The IMU returns quaternion and angular rate, while servo feedback includes position. **Acceleration starts at 71, outside this block.** Use the separate `read_acc` example.
+[Connect the IMU and servos](hardware.md) with unique IDs and a common baud rate. Choose one example below and substitute your port and IDs. The examples use IMU 1 and HLS servos 10 and 11.
+
+- **Python** — Set the port, `IMU_ID = 1` and `SERVO_IDS = (10, 11)` in `imu/sync_read.py`. For one servo use `(10,)`. Run `python imu/sync_read.py`.
+- **Rust** — Run `cargo run --example imu-sync_read -- COM7 1 10 11` from the repository root. The first ID identifies the IMU and the remaining IDs identify HLS servos.
+
+Check for a reply from each device in the same cycle. The IMU returns a quaternion and angular rate. Servo feedback includes position. **Acceleration starts at address 71**, outside the 56–70 block. Use the separate `read_acc` example.
 
 ## Sync Read rates
 
@@ -15,10 +17,10 @@ Measured at the default **1 Mbps**. The device count includes every ID in the re
 
 | Devices per request | Sync Read rate |
 | --- | ---: |
-| Up to 5 | 1190 Hz |
-| 10 | 641 Hz |
-| 15 | 437.6 Hz |
-| 20 | 332.2 Hz |
+| Up to 5 | 1100 Hz |
+| 10 | 600 Hz |
+| 15 | 420 Hz |
+| 20 | 320 Hz |
 
 These rates count complete bus transactions per second. The Feetech examples pace their output at 50 Hz for readability. Consecutive reads may return the same register values.
 

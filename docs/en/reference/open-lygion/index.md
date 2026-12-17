@@ -20,6 +20,10 @@ This section collects public Lygion SDKs, example projects, and mechanical resou
 | [5+1 DOF Robotic Arm](5-plus-1-dof-robotic-arm.md) | 5+1 DOF robotic arm structure with STEP model. |
 | [Open Leader Arm](open-leader-arm.md) | Open robotic-arm structure with a downloadable STEP model. |
 | [Self-locking Gripper](self-locking-gripper.md) | Self-locking end-effector mechanism with STEP model. |
+| OpenLygion 4WD AL | [Download STEP model](<../../../reference/open-lygion/assets/OpenLygion 4WD AL.step>){ download } |
+| OpenLygion 4WD SheetMetal | [Download STEP model](<../../../reference/open-lygion/assets/OpenLygion 4WD SheetMetal.step>){ download } |
+| OpenLygion Balance | [Download STEP model](<../../../reference/open-lygion/assets/OpenLygion Balance.step>){ download } |
+| LeRobot Leader Lite | [Download model archive (ZIP)](../../../reference/open-lygion/assets/LeRobot_Leader_Lite.zip){ download } |
 
 !!! tip "Start with the fundamentals"
     If serial ports, device IDs, baud rates, and power wiring are new to you, read the [tutorials](../../tutorials/index.md) before running SDK examples.

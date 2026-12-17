@@ -4,13 +4,17 @@
 
 ## 读取姿态
 
+执行前，将 `COM7` 换成实际串口，将 `1` 换成 IMU 的 ID（出厂为 1）。Linux 下的串口名称示例为 `/dev/ttyUSB0`。
+
+例程默认使用 1000000 bps、8N1。若已修改波特率，请将环境变量 `FTSERVO_BAUD` 设为对应的十进制值。
+
 ```bash
 git clone --branch master https://github.com/ftservo/FTServo_Rust.git
 cd FTServo_Rust
 cargo run --example imu-read_slfp -- COM7 1
 ```
 
-`--` 之后依次是串口和 IMU ID（出厂为 1）。Linux 用户可把 `COM7` 换成 `/dev/ttyUSB0`。示例默认使用 1000000 bps、8N1，若设备使用其他波特率，将环境变量 `FTSERVO_BAUD` 设为对应的十进制值。看到四元数后转动模块，比较前后读数。按 Ctrl+C 释放串口再运行下一条命令。
+终端应持续输出四元数。转动模块，确认数值随姿态变化。按 Ctrl+C 停止读取并释放串口，再运行其他例程。
 
 ## 切换读取内容
 
@@ -20,10 +24,20 @@ cargo run --example imu-read_slfp -- COM7 1
 | `cargo run --example imu-read_acc -- COM7 1` | 三轴加速度的原始字和有符号计数 |
 | `cargo run --example imu-sync_read -- COM7 1 10 11` | IMU 1 的四元数和角速度，以及 HLS 舵机 10、11 的反馈 |
 
-最后一个例程把第一个 ID 当作 IMU，后面的 ID 都当作 HLS 舵机。只接一台舵机就只填一个舵机 ID。若报 `no response`，先对照缺失的 ID 检查接线和波特率。若提示 `device error`，查看该设备的状态。循环中的 `failures` 混合了不同类型的错误，计算丢包率时需单独记录应收包数和缺失包数。
+同步读例程将第一个 ID 识别为 IMU，其余 ID 识别为 HLS 舵机。只有一台舵机时，只需在 IMU ID 后填写一个舵机 ID。
 
-## 集成到自己的项目
+## 排查读取错误
 
-从 [read_slfp.rs](https://github.com/ftservo/FTServo_Rust/blob/master/examples/imu/read_slfp.rs) 的 `Imu::new` 和 `read_quaternion` 开始。读取多个设备时参考 [sync_read.rs](https://github.com/ftservo/FTServo_Rust/blob/master/examples/imu/sync_read.rs) 的 `sync_read_decoded`，按 ID 取出本轮有效数据，缺失时不要沿用上一轮的值。详见[寄存器与同步读](sync-read.md)。
+| 提示或现象 | 检查方法 |
+| --- | --- |
+| `no response` | 根据未响应的 ID 找到设备，检查接线和波特率，再单独读取该设备 |
+| `device error` | 检查对应设备返回的错误状态，并按该型号的说明排查 |
+| `failures` 增加 | 该计数包含多种错误。计算丢包率时，应分别统计应收包数和缺失包数 |
 
-继续开发 · [用 AI 辅助开发](ai-development.md)
+## 接入 Rust 项目
+
+读取单块 IMU 时，参考 [read_slfp.rs](https://github.com/ftservo/FTServo_Rust/blob/master/examples/imu/read_slfp.rs)，用 `Imu::new` 创建实例，再调用 `read_quaternion` 读取四元数。
+
+读取多个设备时，参考 [sync_read.rs](https://github.com/ftservo/FTServo_Rust/blob/master/examples/imu/sync_read.rs) 中的 `sync_read_decoded`。按 ID 取出本轮有效数据。某个设备未响应时，标记该 ID 缺失，避免沿用上一轮的值。
+
+[同步读与寄存器](sync-read.md) · [用 AI 编程工具接入 IMU](ai-development.md)

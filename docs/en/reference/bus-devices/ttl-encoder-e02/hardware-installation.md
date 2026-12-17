@@ -2,6 +2,8 @@
 
 TTL Encoder E02 measures the rotation of a radial magnet attached to a shaft, gear, or pulley, then reports position and speed over the TTL bus.
 
+[Download STEP model](../../../../reference/bus-devices/ttl-encoder-e02/assets/TTL-Encoder-E02.step){ .md-button download }
+
 ```text
 Rotating shaft / gear / pulley
         | radial magnet

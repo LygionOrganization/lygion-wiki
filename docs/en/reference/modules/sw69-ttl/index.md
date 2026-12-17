@@ -5,6 +5,7 @@ SW69-TTL is a compact TTL-bus steering wheel module for mobile robot bases. It c
 [Quick Start](quickstart.md){ .md-button .md-button--primary }
 [Python Example](python-development.md){ .md-button }
 [ESP32 Arduino Example](cpp-arduino.md){ .md-button }
+[Download STEP model](../../../../reference/modules/sw69-ttl/assets/SW69-TTL_STEP.step){ .md-button download }
 
 ![SW69-TTL package](../../../../reference/modules/sw69-ttl/assets/package.webp){ .img-rounded }
 
@@ -75,7 +76,7 @@ For a three-wheel base, choose the power supply based on motor current, load, an
 
 The mounting hole count in the PDF and DXF drawings has been corrected to `10 × M6`. Use the STEP model below to check mounting positions during mechanical design.
 
-## Downloads
+## Models and downloads
 
 | Resource | File |
 | --- | --- |

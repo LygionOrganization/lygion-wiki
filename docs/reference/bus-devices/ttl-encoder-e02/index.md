@@ -4,6 +4,8 @@
 
 TTL Encoder E02 是一款基于单线 TTL 总线通信的 12bit 绝对角度磁编码器，可用于读取机械结构的角度和速度反馈。
 
+[下载 STEP 模型](assets/TTL-Encoder-E02.step){ .md-button download }
+
 ![TTL Encoder E02](assets/ttle02-01.png){ .img-rounded width="360" }
 
 ## 适用场景
