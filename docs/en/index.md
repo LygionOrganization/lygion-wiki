@@ -106,6 +106,7 @@ FD is a Windows utility for testing and configuring bus devices through a graphi
 | --- | --- |
 | [TTL Adapter (A)](reference/bus-devices/ttl-adapter-a/index.md) | Onboard USB-TTL chip converts a computer USB port or MCU UART into a single-wire TTL bus interface |
 | [TTL Stepper Driver (A)](reference/bus-devices/ttl-stepper-driver-a/index.md) | TTL bus stepper driver with position, speed, synchronized, and other control modes |
+| [TTL 6DOF IMU](reference/bus-devices/ttl-6dof-imu/index.md) | Six-axis TTL IMU with quaternion output and servo Sync Read |
 | [TTL Encoder E02](reference/bus-devices/ttl-encoder-e02/index.md) | 12-bit, 360° absolute magnetic angle encoder |
 
 ## Documentation Sections

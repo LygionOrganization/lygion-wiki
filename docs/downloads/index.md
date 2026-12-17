@@ -7,6 +7,7 @@
 | 类型 | GitHub / 官网 | 本站下载 | 相关教程 |
 | --- | --- | --- | --- |
 | Python SDK | [lygion_devs_py](https://github.com/LygionOrganization/lygion_devs_py) | [lygion_devs_py.zip](../assets/files/lygion_devs_py.zip) | [Python 快速上手](../quickstart/python-first-demo.md) |
+| TTL 6DOF IMU | [Python](https://github.com/ftservo/FTServo_Python/tree/main/imu) · [Rust](https://github.com/ftservo/FTServo_Rust/tree/master/examples/imu) | - | [查看文档](../reference/bus-devices/ttl-6dof-imu/index.md) |
 | C++ / Arduino SDK | [lygion_devs_cpp](https://github.com/LygionOrganization/lygion_devs_cpp) | [lygion_devs_cpp.zip](../assets/files/lygion_devs_cpp.zip) | [C++ / Arduino 快速上手](../quickstart/cpp-first-demo.md) |
 | FD 调试软件 | - | [FD.7z](../assets/files/FD.7z) | [FD 调试软件教程](../tutorials/fd-tool.md) |
 

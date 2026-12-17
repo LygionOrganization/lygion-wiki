@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [RoboCore S3](bus-devices/robocore-s3/index.md) | 用于机器人控制的 ESP32-S3 主控，支持总线设备、网页控制和上位机通信 | [查看文档](bus-devices/robocore-s3/index.md) |
 | TTL Adapter (A) | USB / UART 转单线 TTL 总线通信适配器 | [查看文档](bus-devices/ttl-adapter-a/index.md) |
+| TTL 6DOF IMU | 六轴总线 IMU，可读取四元数并与舵机同步读 | [查看文档](bus-devices/ttl-6dof-imu/index.md) |
 | TTL Encoder E02 | 12bit 360° 绝对角度磁编码器 | [查看文档](bus-devices/ttl-encoder-e02/index.md) |
 | TTL Stepper Driver (A) | 单线 TTL 总线步进电机驱动板 | [查看文档](bus-devices/ttl-stepper-driver-a/index.md) |
 

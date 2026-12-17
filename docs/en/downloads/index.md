@@ -7,6 +7,7 @@ This page collects SDKs, utilities, CAD files, and project resources referenced 
 | Type | GitHub / source | Local download | Guide |
 | --- | --- | --- | --- |
 | Python SDK | [lygion_devs_py](https://github.com/LygionOrganization/lygion_devs_py) | [lygion_devs_py.zip](../../assets/files/lygion_devs_py.zip) | [Python First Demo](../quickstart/python-first-demo.md) |
+| TTL 6DOF IMU | [Python](https://github.com/ftservo/FTServo_Python/tree/main/imu) · [Rust](https://github.com/ftservo/FTServo_Rust/tree/master/examples/imu) | - | [Open guide](../reference/bus-devices/ttl-6dof-imu/index.md) |
 | C++ / Arduino SDK | [lygion_devs_cpp](https://github.com/LygionOrganization/lygion_devs_cpp) | [lygion_devs_cpp.zip](../../assets/files/lygion_devs_cpp.zip) | [C++ / Arduino First Demo](../quickstart/cpp-first-demo.md) |
 | FD Device Utility | - | [FD.7z](../../assets/files/FD.7z) | [FD Device Utility](../tutorials/fd-tool.md) |
 

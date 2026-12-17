@@ -8,6 +8,7 @@ Lygion TTL bus products share a single-wire half-duplex TTL bus. A controller ca
 | --- | --- | --- | --- |
 | Controller | RoboCore S3 | Compact 5–48V controller, onboard IMU and Web device tools | [Open guide](robocore-s3/index.md) |
 | Bus adapter | TTL Adapter (A) | Connecting a PC, Raspberry Pi, Jetson, or MCU UART to a single-wire TTL bus | [Open guide](ttl-adapter-a/index.md) |
+| Motion sensing | TTL 6DOF IMU | Six-axis TTL IMU with quaternion output and servo Sync Read | [Open guide](ttl-6dof-imu/index.md) |
 | Angle feedback | TTL Encoder E02 | Reading 12-bit absolute angle from joints, shafts, and mechanisms | [Open guide](ttl-encoder-e02/index.md) |
 | Motor driver | TTL Stepper Driver (A) | Position, speed, and parameter control for stepper motors over TTL bus | [Open guide](ttl-stepper-driver-a/index.md) |
 | Multifunction node | TTL Node (A) | S.BUS, RGB, PWM, ADC, USB, and TTL-bus bridging | [Open guide](ttl-node-a/index.md) |

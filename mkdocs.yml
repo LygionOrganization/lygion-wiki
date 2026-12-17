@@ -111,6 +111,14 @@ plugins:
                         - 供电与接线: reference/bus-devices/ttl-adapter-a/power-and-wiring.md
                         - 驱动与串口: reference/bus-devices/ttl-adapter-a/drivers-and-ports.md
                         - SDK 与工具: reference/bus-devices/ttl-adapter-a/sdk-and-tools.md
+                    - TTL 6DOF IMU:
+                        - reference/bus-devices/ttl-6dof-imu/index.md
+                        - Python 姿态查看器: reference/bus-devices/ttl-6dof-imu/python-quickstart.md
+                        - 接入 Python 项目: reference/bus-devices/ttl-6dof-imu/integration.md
+                        - 用 AI 辅助开发: reference/bus-devices/ttl-6dof-imu/ai-development.md
+                        - RoboCore S3 网页显示: reference/bus-devices/ttl-6dof-imu/robocore-s3.md
+                        - Rust 例程: reference/bus-devices/ttl-6dof-imu/rust.md
+                        - 同步读与寄存器: reference/bus-devices/ttl-6dof-imu/sync-read.md
                     - TTL Encoder E02:
                         - reference/bus-devices/ttl-encoder-e02/index.md
                         - 硬件安装: reference/bus-devices/ttl-encoder-e02/hardware-installation.md
@@ -311,6 +319,14 @@ plugins:
                         - Power and Wiring: reference/bus-devices/ttl-adapter-a/power-and-wiring.md
                         - Drivers and Serial Ports: reference/bus-devices/ttl-adapter-a/drivers-and-ports.md
                         - SDKs and Tools: reference/bus-devices/ttl-adapter-a/sdk-and-tools.md
+                    - TTL 6DOF IMU:
+                        - reference/bus-devices/ttl-6dof-imu/index.md
+                        - Python viewer: reference/bus-devices/ttl-6dof-imu/python-quickstart.md
+                        - Python integration: reference/bus-devices/ttl-6dof-imu/integration.md
+                        - AI coding guide: reference/bus-devices/ttl-6dof-imu/ai-development.md
+                        - RoboCore S3 Web App: reference/bus-devices/ttl-6dof-imu/robocore-s3.md
+                        - Rust examples: reference/bus-devices/ttl-6dof-imu/rust.md
+                        - Sync Read and registers: reference/bus-devices/ttl-6dof-imu/sync-read.md
                     - TTL Encoder E02:
                         - reference/bus-devices/ttl-encoder-e02/index.md
                         - Hardware Installation: reference/bus-devices/ttl-encoder-e02/hardware-installation.md

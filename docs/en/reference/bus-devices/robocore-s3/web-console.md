@@ -12,6 +12,7 @@ All pages are embedded in the firmware, with no internet or CDN requirement. Use
 | Stepper driver | Mode, output enable, position/speed, reference and ID |
 | Encoder | Position, speed, reference calibration and ID |
 | Bus servos | ID, position and feedback grouped by SCS, HLS and STS/SMS |
+| [TTL 6DOF IMU](../ttl-6dof-imu/robocore-s3.md) | View the external sensor in 3D by device ID |
 | Onboard IMU | QMI8658A single/live readings, temperature and 3D orientation |
 | JSON tools | Commands, result log, complete command reference and mission scripts |
 | Settings | Wi-Fi, controller baud and firmware information |

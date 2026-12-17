@@ -107,6 +107,7 @@ FD 软件是运行在 Windows 平台上的总线设备调试 / 测试工具，�
 | --- | --- |
 | [TTL Adapter (A)](reference/bus-devices/ttl-adapter-a/index.md) | 板载 USB-TTL 芯片，可以将电脑的 USB 接口或 MCU 的 UART 转换为单线 TTL 总线通信接口 |
 | [TTL Stepper Driver (A)](reference/bus-devices/ttl-stepper-driver-a/index.md) | TTL 总线步进电机驱动板，包含位置、速度、同步等多种控制方式 |
+| [TTL 6DOF IMU](reference/bus-devices/ttl-6dof-imu/index.md) | 六轴总线 IMU，可读取四元数并与舵机同步读 |
 | [TTL Encoder E02](reference/bus-devices/ttl-encoder-e02/index.md) | 12bit 360° 绝对角度磁编码器 |
 
 ## 模块介绍

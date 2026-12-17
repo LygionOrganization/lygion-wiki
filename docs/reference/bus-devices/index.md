@@ -8,6 +8,7 @@
 | --- | --- | --- | --- |
 | 控制板 | RoboCore S3 | 紧凑型 5–48V 主控、板载 IMU、网页总线设备控制 | [查看文档](robocore-s3/index.md) |
 | 通信适配 | TTL Adapter (A) | 电脑、树莓派、Jetson 或 MCU 接入单线 TTL 总线 | [查看文档](ttl-adapter-a/index.md) |
+| 惯性测量 | TTL 6DOF IMU | 六轴总线 IMU，可读取四元数并与舵机同步读 | [查看文档](ttl-6dof-imu/index.md) |
 | 角度反馈 | TTL Encoder E02 | 读取关节、转轴或机构的 12bit 绝对角度 | [查看文档](ttl-encoder-e02/index.md) |
 | 电机驱动 | TTL Stepper Driver (A) | 通过 TTL 总线控制步进电机的位置、速度和参数 | [查看文档](ttl-stepper-driver-a/index.md) |
 | 多功能节点 | TTL Node (A) | S.BUS、RGB、PWM、ADC、USB 和 TTL 总线桥接 | [查看文档](ttl-node-a/index.md) |
